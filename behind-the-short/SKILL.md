@@ -95,6 +95,7 @@ optional stats only when the creator provides or asks for them.
    `label` and either `sources` or `fromCreator` like a chapter. Use only
    approved details. Put a blog or full interview first in `sources` if
    it should appear below the story.
+   Use `mascot: "lobster"` only when the creator requests it for the story.
 
    ```sh
    node "$SKILL_DIR/draft.mjs" _site/brief-1.json take-1

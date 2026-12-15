@@ -48,9 +48,9 @@ function makeStory(input) {
     }
     return [...new Set(ids)];
   }
-  const { series = "Behind the Short", title, highlight, asOf, badge, speaker, engagement, setting } = input;
+  const { series = "Behind the Short", title, highlight, asOf, badge, speaker, engagement, setting, mascot } = input;
   return {
-    series, title, highlight, asOf, badge, video: { youtubeId, length: input.video.length },
+    series, title, highlight, asOf, badge, mascot, video: { youtubeId, length: input.video.length },
     speaker, engagement, setting,
     chapters: input.chapters.map(chapter => {
       const { start, name, value, fact, text, visual } = chapter;

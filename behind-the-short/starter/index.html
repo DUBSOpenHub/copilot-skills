@@ -71,6 +71,10 @@
     h1 { margin: 0; font-size: clamp(36px, min(3.6vw, 6.6svh), 50px); line-height: 1.12; font-weight: 550; text-wrap: balance; }
     h1 span { color: var(--accent); }
     html[data-theme="dark"] h1 span { color: var(--green); }
+    .intro.has-mascot { display: grid; grid-template-columns: minmax(0, 1fr) clamp(36px, 8vw, 82px); column-gap: 12px; }
+    .intro.has-mascot .badge { grid-column: 1 / -1; }
+    #lobster { align-self: center; width: 100%; color: #cf222e; }
+    [data-theme="dark"] #lobster { color: #ff7b72; }
 
     figure { grid-area: 1 / 1 / -1 / 2; margin: 0; }
     .screen { position: relative; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 18px 48px #0003; }
@@ -208,6 +212,11 @@
     <div class="intro">
       <p class="badge" id="badge"><svg class="icon"><use href="#trophy"/></svg><span></span></p>
       <h1 id="title"></h1>
+      <svg id="lobster" viewBox="0 0 96 96" aria-hidden="true" hidden>
+        <path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M37 34 31 24 23 21m36 13 6-10 8-3M35 44Q21 40 17 26m44 18q14-4 18-18M37 49l-14 3-5 7m43-10 13 3 5 7M38 59l-11 5-4 8m35-13 11 5 4 8"/>
+        <path fill="currentColor" d="M21 31C7 29 4 18 10 9l8 13 3-14c10 6 11 18 0 23Zm54 0C89 29 92 18 86 9l-8 13-3-14c-10 6-11 18 0 23ZM48 29c9 0 15 7 15 17 0 7-4 15-10 21l9 12c-2 7-8 10-14 10s-12-3-14-10l9-12c-6-6-10-14-10-21 0-10 6-17 15-17Z"/>
+        <path fill="none" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round" d="M41 39h.1m13.8 0h.1M40 56q8 5 16 0M43 69h10"/>
+      </svg>
     </div>
 
     <figure>
@@ -300,6 +309,10 @@
       }
       if (story.badge) byId("badge").querySelector("span").textContent = story.badge;
       else byId("badge").hidden = true;
+      if (story.mascot === "lobster") {
+        byId("lobster").hidden = false;
+        byId("title").parentElement.classList.add("has-mascot");
+      }
 
       const title = byId("title");
       title.append(story.title + (story.highlight ? " " : ""));
