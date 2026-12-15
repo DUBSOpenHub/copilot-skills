@@ -42,7 +42,8 @@ optional stats only when the creator provides or asks for them.
    unavailable or conflicts with another source, flag the gap. Ask for a
    shareable excerpt or leave it out. A URL alone does not prove a claim.
    Use verified video times, a timed transcript, on-screen changes or
-   creator notes. Make a chapter for each distinct beat in the Short,
+   creator notes. If captions are burned into the video, you can sample
+   frames and read the text to find each cut. Make a chapter for each distinct beat in the Short,
    from the opening through the close. Use the Short's timeline, not a
    supporting interview's. If you have only a summary, ask once for rough
    timestamps and what happens at each one. Ask for the duration only if
