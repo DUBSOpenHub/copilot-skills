@@ -55,8 +55,9 @@ optional stats only when the creator provides or asks for them.
    the supporting sources for that chapter. Keep reliable data, units and
    dates together. Omit unknown counts, rankings, speakers and details.
    Always write "GitHub Copilot" in full. Give each chapter an animation
-   that explains its fact: `shield` for privacy or protection, `flow` for
-   steps or inputs, `signal` for feedback or detection. The layout uses
+   that explains its fact: `question` for an open question, `shield` for
+   privacy, `flow` for steps or inputs, `signal` for detection, or
+   `balance` for a tradeoff. The layout uses
    a dial for a supported percentage, ratio or short duration. Leave a
    chapter text-only rather than force an unrelated visual. Counts do not
    turn into stacks of blocks.

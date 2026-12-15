@@ -107,7 +107,7 @@
     .panel { display: flex; align-items: center; flex: 1; gap: clamp(16px, 2.2vw, 32px); min-height: 250px; padding: 24px 0; }
     #graphic { flex: 0 0 25%; color: var(--tone); }
     #graphic svg { display: block; width: 100%; }
-    #blocks { stroke: var(--surface); stroke-width: .18; stroke-linejoin: round; }
+    #chapter-visual { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
     #dial text { fill: currentColor; font: 600 16px var(--mono); }
     .panel h2 { margin: 0; font-size: clamp(24px, 2.3vw, 30px); font-weight: 600; line-height: 1.2; }
     #value { color: var(--tone); }
@@ -117,8 +117,12 @@
     .cite a { color: var(--tone, var(--link)); text-decoration: none; }
     .cite a::after { content: " ↗"; }
     .cite a:hover, .more a:hover { text-decoration: underline; }
-    @media (prefers-reduced-motion: no-preference) { .panel.enter > * { animation: rise .35s ease both; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .panel.enter > * { animation: rise .35s ease both; }
+      .panel.enter #chapter-visual use { animation: trace .75s ease-out both; }
+    }
     @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+    @keyframes trace { from { stroke-dasharray: 6 8; opacity: .15; } to { stroke-dasharray: 600 0; } }
 
     .stats { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); align-content: center; gap: 20px; margin: 20px 0; padding: 0; list-style: none; }
     .stats li { border-top: 3px solid var(--accent); padding-top: 8px; }
@@ -246,7 +250,16 @@
               <circle cx="60" cy="60" r="38" stroke="currentColor" stroke-width="5" pathLength="12" stroke-dasharray=".07 .93" opacity=".7"/>
               <text x="60" y="65" text-anchor="middle"></text>
             </svg>
-            <svg id="blocks"><path class="top"/><path class="left"/><path class="right"/></svg>
+            <svg id="chapter-visual" viewBox="0 0 120 120">
+              <defs>
+                <path id="visual-question" d="M96 54a36 36 0 1 0-36 36H42l-12 10V84m17-35a13 13 0 1 1 19 11c-4 3-6 5-6 10m0 8v1"/>
+                <path id="visual-shield" d="M60 18 93 29v23c0 23-13 37-33 50-20-13-33-27-33-50V29zm-13 41 9 9 18-21"/>
+                <path id="visual-flow" d="M21 27h17v14H21zm0 26h17v14H21zm0 26h17v14H21zm17-45h15v52H38m0-26h46m-9-9 9 9-9 9m15-18h14v18H90z"/>
+                <path id="visual-signal" d="M19 93h82M25 79l21-13 12 6 17-28 20-10M87 34h8v8M40 43h10m-5-5v10M75 77h10m-5-5v10"/>
+                <path id="visual-balance" d="M60 19v76M44 97h32M24 39h72M28 42 17 70h22zm64 0L81 70h22zM17 70c2 11 20 11 22 0m42 0c2 11 20 11 22 0"/>
+              </defs>
+              <use/>
+            </svg>
           </div>
           <div>
             <h2><span id="value"></span> <span id="fact"></span></h2>
@@ -376,42 +389,22 @@
         byId("stats").append(li);
       }
 
-      // Batch visible faces into three paths, even for tens of thousands of blocks.
-      function drawBlocks(count) {
-        const side = Math.ceil(Math.cbrt(count));
-        const floor = side * side;
-        let top = "", left = "", right = "";
-        for (let i = 0; i < count; i++) {
-          const x = i % side, y = Math.floor(i % floor / side), z = Math.floor(i / floor);
-          const u = (x - y) * 2, v = x + y - (z + 1) * 2;
-          if (i + floor >= count) top += `M${u} ${v}l2 1-2 1-2-1z`;
-          if (y === side - 1 || i + side >= count) left += `M${u - 2} ${v + 1}l2 1v2l-2-1z`;
-          if (x === side - 1 || i + 1 >= count) right += `M${u + 2} ${v + 1}l-2 1v2l2-1z`;
-        }
-        const blocks = byId("blocks");
-        const r = 2 * side + .5;
-        blocks.setAttribute("viewBox", `${-r} ${-r} ${2*r} ${2*r}`);
-        blocks.querySelector(".top").setAttribute("d", top);
-        blocks.querySelector(".left").setAttribute("d", left);
-        blocks.querySelector(".right").setAttribute("d", right);
-      }
-
-      function graphic(value) {
+      function graphic({ value, visual }) {
         const text = String(value ?? "").trim();
-        const count = /^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(text) ? Number(text.replaceAll(",", "")) : 0;
-        const blocks = count > 0 && count <= 100000;
+        const id = `visual-${visual}`;
+        const illustration = !!byId(id);
         const match = text.match(/^(\d+(?:\.\d+)?)(%|\/(\d+)| min(?:ute)?s?)$/i);
         const total = match && Number(match[3] ?? (match[2] === "%" ? 100 : 60));
-        const dial = total > 0 && Number(match[1]) <= total && text.length <= 10;
-        byId("graphic").hidden = !blocks && !dial;
-        byId("blocks").toggleAttribute("hidden", !blocks);
+        const dial = !illustration && total > 0 && Number(match[1]) <= total && text.length <= 10;
+        byId("graphic").hidden = !illustration && !dial;
+        const drawing = byId("chapter-visual");
+        drawing.toggleAttribute("hidden", !illustration);
+        if (illustration) drawing.querySelector("use").setAttribute("href", `#${id}`);
         byId("dial").toggleAttribute("hidden", !dial);
-        if (blocks) drawBlocks(count);
         if (dial) {
           byId("arc").setAttribute("stroke-dasharray", `${Number(match[1]) / total} 1`);
           byId("dial").querySelector("text").textContent = text.replace(/minutes?$/i, "min");
         }
-        return blocks ? "var(--link)" : "var(--accent)";
       }
 
       const buttons = chapters.map((chapter, index) => {
@@ -443,9 +436,7 @@
         byId("text").textContent = chapter.text || "";
         cite(byId("cite"), chapter.sources);
         const panel = byId("panel");
-        const tone = graphic(chapter.value);
-        panel.style.setProperty("--tone", tone);
-        buttons[index].style.setProperty("--tone", tone);
+        graphic(chapter);
         panel.classList.remove("enter"); void panel.offsetWidth; panel.classList.add("enter");
       }
       select(0);

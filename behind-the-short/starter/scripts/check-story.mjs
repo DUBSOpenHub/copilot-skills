@@ -77,6 +77,9 @@ if (!Array.isArray(chapters) || chapters.length === 0) {
     if (!isText(chapter.name)) fail(`${where} needs a "name".`);
     if (!isText(chapter.fact)) fail(`${where} needs a "fact".`);
     if (!isText(chapter.text)) fail(`${where} needs "text".`);
+    if (chapter.visual !== undefined && !["question", "shield", "flow", "signal", "balance"].includes(chapter.visual)) {
+      fail(`${where} has an unknown visual.`);
+    }
     checkCitations(chapter.sources ?? [], where);
   });
 }

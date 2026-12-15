@@ -17,7 +17,11 @@
   },
   {
     "id": "no-sources", "kind": "positive", "input": "A watch link, no supporting links, a duration and a creator-supplied summary.",
-    "expected": ["One chapter at 0 without sample facts, a guessed speaker, source or metric."]
+    "expected": ["Ask for rough chapter times if the summary describes multiple beats.", "Do not invent times, facts, a speaker, a source or a metric."]
+  },
+  {
+    "id": "chapter-visuals", "kind": "positive", "input": "A timed Short about privacy and community feedback, with a large repository count.",
+    "expected": ["Give each distinct beat its own chapter.", "Animate the matching visual as the chapter changes.", "Do not turn the repository count into a stack of blocks."]
   },
   {
     "id": "tune", "kind": "positive", "input": "Use the same Short, change the headline, and move the second beat to 12 seconds.",
