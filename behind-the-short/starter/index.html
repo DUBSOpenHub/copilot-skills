@@ -125,7 +125,7 @@
 
     .toolbar { grid-area: tools; display: flex; align-items: center; justify-content: end; gap: 0 4px; flex-wrap: wrap; container-type: inline-size; }
     .toolbar:not(:has(> :not([hidden]))) { display: none; }
-    .toolbar button, #repo-link { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .toolbar button, #watch, #repo-link { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
     .toolbar [aria-pressed] { min-height: 48px; color: var(--muted); border-radius: 10px; padding: 10px 14px; }
     .toolbar [aria-pressed="true"] { color: var(--text); background: var(--soft); }
     .toolbar [aria-pressed="true"] svg { color: var(--accent); }
@@ -139,7 +139,7 @@
     #watch:hover { background: #56d364; }
     #watch time { padding-left: 10px; border-left: 1px solid currentColor; font: 500 13px var(--mono); }
     .chapters { grid-area: rail; list-style: none; margin: 16px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(80px, 100%), 1fr)); gap: 10px; }
-    .chapters button { display: flex; flex-direction: column; gap: 4px; text-align: left; width: 100%; height: 100%; padding: 8px 0 13px; color: var(--muted); position: relative; box-shadow: inset 0 -3px var(--border); }
+    .chapters button { display: flex; flex-direction: column; gap: 4px; text-align: left; width: 100%; height: 100%; min-height: 48px; padding: 8px 0 13px; color: var(--muted); position: relative; box-shadow: inset 0 -3px var(--border); }
     .chapters time { font: 500 12px/1.3 var(--mono); }
     .chapters b { font-weight: 600; line-height: 1.3; }
     .chapters button:hover { color: var(--text); }
@@ -449,7 +449,7 @@
       #challenge #instructions, .response { font-size: 14px; }
     }
     @media (max-width: 650px) {
-      body { width: calc(100% - 32px); }
+      body { width: min(100% - 32px, 540px); }
       .mast, .brand { gap: 6px; min-height: 56px; }
       .brand { font-size: 14px; }
       .brand img { width: 84px; }
@@ -457,28 +457,28 @@
       .sources-btn { padding: 0 2px; font-size: 13px; gap: 5px; }
       .sources-btn::after { display: none; }
       main {
-        --player-width: clamp(200px, min(56vw, 26svh), 268px);
+        --player-width: clamp(200px, min(59vw, 27svh), 280px);
         grid-template-columns: var(--player-width) minmax(0, 1fr);
-        grid-template-areas: "intro intro" "tools tools" "player rail" "stage stage" "byline byline" "more more";
-        grid-template-rows: auto; column-gap: 14px; margin-top: 14px;
+        grid-template-areas: "intro intro" "play play" "player rail" "tools tools" "stage stage" "byline byline" "more more";
+        grid-template-rows: auto; column-gap: 10px; margin-top: 14px;
       }
       figure { display: contents; }
       .intro { padding: 2px 0 12px; }
       .intro.has-mascot { grid-template-columns: minmax(0, 1fr) clamp(50px, 15vw, 78px); gap: 0 8px; }
-      .badge { font-size: 10px; margin-bottom: 7px; }
+      .badge { font: 550 12px/1.35 "Mona Sans", sans-serif; letter-spacing: normal; text-transform: none; margin-bottom: 7px; }
       h1 { font-size: clamp(23px, 6.25vw, 34px); line-height: 1.12; }
-      .toolbar { margin-bottom: 12px; }
-      .toolbar [aria-pressed], #watch { padding: 8px 10px; gap: 5px; font-size: 13px; }
-      #watch time { font-size: 12px; padding-left: 7px; }
-      .screen { border-radius: 14px; }
+      #watch { grid-area: play; width: 100%; margin: 0 0 10px; font-size: 15px; }
+      .toolbar { margin-top: 10px; justify-content: space-between; }
+      .toolbar [aria-pressed] { flex: 1; justify-content: center; padding: 8px; font-size: 13px; }
+      .screen { border-radius: 16px; }
       .screen > a[role="button"] span { padding: 14px; font-size: 22px; }
-      .chapters { grid-template-columns: minmax(0,1fr); grid-auto-rows: minmax(48px,1fr); margin: 0; gap: 2px; overflow-y: auto; max-height: calc(var(--player-width) * 16 / 9); }
-      .chapters button { justify-content: center; padding: 4px 8px; border-radius: 6px 6px 0 0; box-shadow: inset 0 -2px var(--border); }
+      .chapters { grid-template-columns: minmax(0,1fr); grid-auto-rows: minmax(min-content,1fr); margin: 0; gap: 3px; overflow-y: auto; max-height: calc(var(--player-width) * 16 / 9); }
+      .chapters button { justify-content: center; padding: 4px 8px; border-radius: 10px 10px 0 0; box-shadow: inset 0 -3px var(--border); }
       .chapters button:focus-visible { outline-offset: -3px; }
       .chapters button[aria-current="true"] { background: color-mix(in srgb, var(--tone) 8%, transparent); }
-      .chapters time { font-size: 11px; }
+      .chapters time { font-size: 12px; }
       .chapters b { font-size: 14px; }
-      #story, .stats, #challenge { margin-top: 14px; border-radius: 16px; }
+      #story, .stats, #challenge { margin-top: 10px; border-radius: 16px; }
       .panel { min-height: 210px; padding: 16px 14px; gap: 12px; }
       #graphic { width: 40%; }
       .panel[data-visual="flow"] #graphic { width: 50%; }
@@ -509,15 +509,15 @@
       #skip { grid-row: 1; }
       #challenge h2 { grid-column: 1 / -1; }
       .response { min-height: 70px; }
-      .panel { padding-top: 10px; }
+      .panel { min-height: 220px; padding-top: 10px; }
       .panel:has(#reveal:not([hidden])) { align-content: start; }
-      #reveal { margin-top: 8px; }
+      #reveal { width: 100%; justify-content: space-between; margin-top: 8px; }
       #text { margin-top: 6px; }
     }
     @media (max-width: 365px) {
       body { width: calc(100% - 24px); }
       .toolbar:has(#repo-link:not([hidden])) { column-gap: 0; }
-      #watch time, .sources-btn svg { display: none; }
+      .sources-btn svg { display: none; }
       .brand span { padding-left: 6px; font-size: 12px; }
       .brand img { width: 70px; }
       main { column-gap: 8px; }
@@ -544,11 +544,13 @@
       .toolbar:has(#repo-link:not([hidden])) #watch svg { display: none; }
       .toolbar:has(#repo-link:not([hidden])) [aria-pressed] { min-width: 44px; padding-inline: 4px; }
     }
-    @media (max-width: 305px) {
-      main { grid-template-columns: minmax(0,1fr); grid-template-areas: "intro" "tools" "rail" "player" "stage" "byline" "more"; }
-      .chapters { grid-template-columns: repeat(3,minmax(0,1fr)); margin-bottom: 12px; }
+    @media (max-width: 311px) {
+      .brand span { display: none; }
+      main { grid-template-columns: minmax(0,1fr); grid-template-areas: "intro" "play" "player" "rail" "tools" "stage" "byline" "more"; }
+      .screen { width: min(100%, 220px); justify-self: center; }
+      .chapters { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 10px; }
       .panel { display: block; }
-      #graphic { width: 65%; margin: 0 auto; }
+      .panel #graphic, .panel[data-visual="flow"] #graphic { width: 65%; margin: 0 auto; }
     }
 
     #focus-mode {
@@ -597,61 +599,74 @@
     @media (min-width: 651px) and (max-width: 815px) {
       .focused #chapters:has(li:nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
-    @media (min-width: 306px) and (max-width: 650px) {
-      .focused .mast, .focused .brand { min-height: 48px; }
-      .focused main { grid-template-areas: "tools tools" "player rail" "stage stage"; margin-top: 6px; }
-      .focused .toolbar { margin-bottom: 8px; }
-      .focused #story { margin-top: 10px; }
-      body.focused { padding-bottom: 8px; }
-      #focus-mode { font-size: 13px; padding-inline: 6px; }
-    }
     @media (max-width: 465px) {
       .mast:has(#focus-mode:not([hidden])) .brand span { display: none; }
     }
     @media (max-width: 365px) and (max-height: 600px) {
       .intro .badge { display: none; }
     }
-    @media (min-width: 540px) and (max-height: 550px), (min-width: 651px) and (max-height: 620px) {
+    @media (max-width: 650px), (max-height: 620px) {
       body.focused {
-        --film: calc(100svh - 16px);
-        width: calc(100% - 24px); height: 100svh; padding-block: 8px;
-        display: grid; column-gap: 16px;
-        grid-template-columns: clamp(200px, var(--film) * .5625, 40%) minmax(0, 1fr);
-        grid-template-rows: auto auto auto minmax(0, 1fr);
-        grid-template-areas: "player mast" "player tools" "player rail" "player stage";
+        --film: clamp(200px, 100dvh - 350px, 56dvh);
+        display: grid; gap: 8px; width: calc(100% - 24px);
+        height: 100dvh; min-height: 460px; padding-bottom: max(8px, env(safe-area-inset-bottom));
+        grid-template-columns: 48px minmax(0, 1fr);
+        grid-template-rows: auto var(--film) minmax(0, 1fr) auto;
+        grid-template-areas: "mast mast" "player player" "stage stage" "play rail";
       }
-      .focused main, .focused figure { display: contents; }
-      .focused .screen { position: sticky; top: 8px; height: var(--film); }
+      .focused main, .focused figure, .focused .toolbar, .focused .copy { display: contents; }
+      .focused .screen { width: clamp(200px, var(--film) * .5625, 100%); height: 100%; justify-self: center; }
       .focused .mast { grid-area: mast; min-height: 48px; gap: 4px; }
       .focused .brand { min-height: 48px; }
-      .focused .brand span, .focused .sources-btn::after { display: none; }
+      .focused .brand span, .focused .sources-btn::after, .focused .toolbar > :not(#watch),
+      .focused #chapter-id, .focused #cite, .focused #watch time { display: none; }
       .focused .brand img { width: 80px; }
       .focused .sources-btn { padding-inline: 2px; }
-      .focused .toolbar, .focused #story { margin: 0; }
-      .focused #story { overflow: auto; }
-      .focused #chapters { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 6px; }
-      .focused #chapters li { flex: auto; }
-      .focused #chapters button { padding-inline: 0; min-height: 48px; }
+      #focus-mode { font-size: 13px; padding-inline: 6px; }
+      .focused #watch { grid-area: play; width: 48px; margin: 0; padding: 0; font-size: 22px; }
+      .focused #watch span, .focused .chapters time {
+        position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+      }
+      .focused #chapters { display: flex; overflow: auto; gap: 3px; margin: 0; max-height: none; }
+      .focused #chapters li { flex: 1 0 auto; min-width: 48px; max-width: 100%; }
+      .focused #chapters button { align-items: center; justify-content: center; padding: 4px; border-radius: 8px 8px 0 0; }
+      .focused #chapters button:focus-visible { outline-offset: -3px; }
+      .focused #chapters button[aria-current="true"] { background: color-mix(in srgb, var(--tone) 9%, transparent); }
       .focused #chapters b { font-size: 12px; }
-      .focused .panel { min-height: min-content; gap: 10px; padding: 6px 8px; }
-      .focused .panel #graphic { width: min(37%, 46svh); }
+      .focused #story { min-height: 0; overflow: auto; margin: 0; }
+      .focused .panel {
+        display: grid; grid-template-columns: 33% minmax(0, 1fr); align-content: center;
+        min-height: min-content; gap: 6px 12px; padding: 8px;
+      }
+      .focused .panel[data-visual="flow"] { grid-template-columns: 45% minmax(0, 1fr); }
+      .focused .panel #graphic { grid-area: 1 / 1; justify-self: center; width: min(100%, 23dvh); }
+      .focused .copy > :is(#text, #reveal), .focused #graphic[hidden] + .copy h2 { grid-column: 1 / -1; }
+      .focused .panel h2 { align-self: center; font-size: clamp(18px, 5vw, 26px); }
+      .focused #value { display: block; font-size: 1.2em; margin-bottom: 3px; }
       .focused #key { font-size: 10px; }
+      .focused #text { font-size: clamp(14px, 3.9vw, 17px); margin: 0; line-height: 1.35; }
+      .focused #reveal { margin: 0; padding-inline: 8px; font-size: 14px; }
+    }
+    @media (max-width: 339px), (max-height: 620px) {
+      .focused #theme { display: none; }
+      .focused .sources-btn svg { display: none; }
+    }
+    @media (max-width: 365px) {
+      .focused #chapters { gap: 2px; }
+      .focused #chapters li { min-width: 44px; }
+      .focused #chapters button { padding-inline: 2px; }
+    }
+    @media (min-width: 540px) and (max-height: 620px) {
+      body.focused {
+        --film: calc(100dvh - 16px);
+        min-height: 0; padding-block: 8px;
+        grid-template-columns: clamp(200px, var(--film) * .5625, 40%) 48px minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        grid-template-areas: "player mast mast" "player stage stage" "player play rail";
+      }
       .focused .panel h2 { font-size: clamp(18px, 2.7vw, 24px); }
-      .focused #value { font-size: 1.25em; margin: 0; }
-      .focused #chapter-id { margin-bottom: 4px; font-size: 10px; }
-      .focused #text { font-size: 15px; margin-top: 4px; line-height: 1.35; }
-      .focused #reveal { margin-top: 6px; padding-inline: 8px; font-size: 14px; }
-      .focused .cite { margin-top: 4px; }
-    }
-    @media (max-width: 650px) and (min-height: 551px) and (max-height: 790px) {
-      .focused .screen, .focused #chapters { max-height: max(232px, 100svh - 360px); }
-      .focused #chapters { grid-auto-rows: minmax(37px, 1fr); }
-      .focused #chapters button { padding-block: 1px; gap: 1px; }
-      .focused .panel { min-height: 0; padding-block: 6px; }
-    }
-    @media (max-width: 650px) and (max-height: 740px), (max-height: 380px) {
-      .focused #cite, .focused #chapter-id { display: none; }
-      .focused #text, .focused #reveal { font-size: 14px; }
+      .focused .panel #graphic { width: min(100%, 38dvh); }
+      .focused #text { font-size: 14px; }
     }
   </style>
 </head>
@@ -1092,7 +1107,24 @@
       }
       remaining(0);
 
-      const viewButtons = document.querySelectorAll(".toolbar [aria-controls]");
+      const toolbar = document.querySelector(".toolbar");
+      const viewButtons = toolbar.querySelectorAll("[aria-controls]");
+      const rail = byId("chapters");
+      const phone = matchMedia("(max-width: 650px)");
+      function placeControls() {
+        // Match the tab order to the layout without moving the playing iframe.
+        const active = document.activeElement;
+        if (phone.matches) {
+          document.querySelector("figure").before(watch);
+          toolbar.before(rail);
+        } else {
+          toolbar.prepend(watch);
+          toolbar.after(rail);
+        }
+        if (active === watch || rail.contains(active)) active.focus({ preventScroll: true });
+      }
+      phone.addEventListener("change", placeControls);
+      placeControls();
       const focusMode = byId("focus-mode");
       const stage = () => document.querySelector(".data > :is(#story, #stats, #challenge):not([hidden])");
       const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -1100,10 +1132,11 @@
         element.scrollIntoView({ block, behavior: reducedMotion.matches ? "instant" : "smooth" });
       }
       function frameStory() {
-        if (document.body.classList.contains("focused") || !matchMedia("(max-width: 650px)").matches) return;
-        const top = document.querySelector(".toolbar").getBoundingClientRect().top;
-        const overflow = stage().getBoundingClientRect().bottom - innerHeight;
-        if (overflow > 0 && top > 12) scrollBy(0, top - 12);
+        if (!phone.matches || document.body.classList.contains("focused")) return;
+        const top = (watch.hidden ? byId("screen") : watch).getBoundingClientRect().top - 8;
+        const overflow = stage().getBoundingClientRect().bottom - innerHeight + 8;
+        const shift = Math.min(top, overflow);
+        if (shift > 0) scrollBy({ top: shift, behavior: reducedMotion.matches ? "instant" : "smooth" });
       }
       function transition(update) {
         if (reducedMotion.matches || document.hidden) return update();
@@ -1151,9 +1184,7 @@
         }
         if (name === "story") {
           if (ready) progress(player.getCurrentTime());
-          if (document.querySelector(".toolbar").getBoundingClientRect().top < 0) {
-            bringIntoView(document.querySelector(".toolbar"), "start");
-          }
+          if (toolbar.getBoundingClientRect().top < 0) bringIntoView(toolbar, "start");
         } else {
           if (ready && player.getPlayerState() !== YT.PlayerState.ENDED) player.pauseVideo();
           if (name === "stats") return frameStory();
@@ -1416,16 +1447,29 @@
         const li = document.createElement("li");
         const button = document.createElement("button");
         button.type = "button";
-        if (chapter.visual) button.dataset.visual = chapter.visual;
+        button.dataset.visual = chapter.visual || "";
         button.innerHTML = '<time></time><b></b><i class="bar"></i>';
         button.querySelector("time").textContent = clock(chapter.start);
         button.querySelector("time").dateTime = `PT${chapter.start}S`;
         button.title = `${chapter.name} · ${chapter.start}s`;
         button.querySelector("b").textContent = chapter.name;
-        button.addEventListener("click", () => play(chapter.start));
+        button.addEventListener("click", () => chooseChapter(index));
         li.append(button);
-        byId("chapters").append(li);
+        rail.append(li);
         return button;
+      });
+      rail.addEventListener("keydown", event => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        const index = buttons.indexOf(event.target);
+        if (index < 0) return;
+        const next = {
+          ArrowLeft: index - 1, ArrowUp: index - 1, ArrowRight: index + 1, ArrowDown: index + 1,
+          Home: 0, End: buttons.length - 1
+        }[event.key];
+        if (!buttons[next]) return;
+        event.preventDefault();
+        buttons[next].focus({ preventScroll: true });
+        buttons[next].click();
       });
 
       const end = i => chapters[i + 1]?.start ?? video.length;
@@ -1454,6 +1498,14 @@
         showAnswer(!byId("panel").classList.contains("revealed"));
       };
 
+      function followChapter() {
+        const bounds = rail.getBoundingClientRect();
+        const button = buttons[current].getBoundingClientRect();
+        const x = button.left - bounds.left;
+        const y = button.top - bounds.top;
+        rail.scrollLeft += Math.min(0, x) + Math.max(0, x + button.width - rail.clientWidth);
+        rail.scrollTop += Math.min(0, y) + Math.max(0, y + button.height - rail.clientHeight);
+      }
       function select(index) {
         if (index === current) return;
         current = index;
@@ -1462,11 +1514,8 @@
           b.setAttribute("aria-current", String(i === index));
           b.classList.remove("revealed");
         });
-        const rail = byId("chapters");
-        if (rail.scrollHeight > rail.clientHeight) {
-          const top = buttons[index].getBoundingClientRect().top - rail.getBoundingClientRect().top;
-          if (top < 0 || top + buttons[index].offsetHeight > rail.clientHeight) rail.scrollTop += top;
-        }
+        followChapter();
+        byId("story").scrollTop = 0;
         byId("chapter-id").textContent = `Chapter ${String(index + 1).padStart(2, "0")} / ${String(chapters.length).padStart(2, "0")}`;
         passedCue = false;
         byId("panel").classList.remove("manual");
@@ -1490,24 +1539,24 @@
       }
 
       let pendingFrame;
-      function progress(time) {
+      function progress(time, reframe = false) {
         remaining(time);
         const index = Math.max(0, chapters.findLastIndex(c => c.start <= time));
         // A seek and the player can both report progress before the browser takes its snapshot.
         if (pendingFrame) {
-          pendingFrame = { index, time };
+          pendingFrame = { index, time, reframe: reframe || pendingFrame.reframe };
           return;
         }
-        if (index === current || byId("story").hidden) return renderFrame(index, time);
-        pendingFrame = { index, time };
+        if (index === current || byId("story").hidden) return renderFrame(index, time, reframe);
+        pendingFrame = { index, time, reframe };
         transition(() => {
-          const frame = pendingFrame;
+          const next = pendingFrame;
           pendingFrame = null;
-          renderFrame(frame.index, frame.time);
+          renderFrame(next.index, next.time, next.reframe);
         });
       }
 
-      function renderFrame(index, time) {
+      function renderFrame(index, time, reframe) {
         select(index);
         const cue = chapters[index].reveal;
         if (cue && (passedCue !== (time >= cue.at) || (timer && byId("panel").classList.contains("manual")))) {
@@ -1519,7 +1568,8 @@
           const fill = i < index ? 1 : i > index ? 0 : (time - chapters[i].start) / Math.max(0.1, end(i) - chapters[i].start);
           b.querySelector(".bar").style.transform = `scaleX(${Math.min(1, Math.max(0, fill))})`;
         });
-        if (watch.hidden) return;
+        if (reframe) frameStory();
+        if (!ready) return;
         // Use the player's clock after seeks, pauses, buffering and playback-rate changes.
         const elapsed = 1000 * (time - chapters[index].start);
         for (const animation of art.getAnimations({ subtree: true })) {
@@ -1530,11 +1580,32 @@
         }
       }
       select(0);
+      new ResizeObserver(followChapter).observe(rail);
 
       let pending = 0, loading = false, timeout, focusOnPlay = false;
-      function fallback() {
+      function chooseChapter(index) {
+        showView("story");
+        pending = chapters[index].start;
+        if (index === current && chapters[index].reveal) {
+          byId("panel").classList.remove("manual");
+          showAnswer(false);
+        }
+        progress(pending, true);
+        if (!ready) return;
+        if (player.getPlayerState() === YT.PlayerState.ENDED) player.cueVideoById(video.youtubeId, pending);
+        else player.seekTo(pending, true);
+      }
+      function stopLoading() {
+        loading = false;
         clearTimeout(timeout);
+        watch.removeAttribute("aria-busy");
+        poster.removeAttribute("aria-busy");
+      }
+      function fallback() {
+        const restoreFocus = document.activeElement === watch || document.activeElement === byId("player");
+        stopLoading();
         clearInterval(timer);
+        timer = null;
         ready = false;
         focusView(false);
         focusMode.hidden = true;
@@ -1545,26 +1616,24 @@
         poster.removeAttribute("aria-label");
         poster.querySelector("b").hidden = false;
         poster.onclick = poster.onkeydown = null;
+        if (restoreFocus) poster.focus({ preventScroll: true });
       }
 
-      function play(start, expand = false) {
+      function play() {
+        if (loading) return;
         showView("story");
-        if (start !== undefined || !ready) {
-          const target = start ?? pending;
-          if (target === chapters[current].start && chapters[current].reveal) showAnswer(false);
-          progress(target);
-        }
-        if (!expand) frameStory();
-        if (watch.hidden) return;
-        focusOnPlay = expand;
         if (ready) {
-          if (start !== undefined) player.seekTo(start, true);
+          if (player.getPlayerState() === YT.PlayerState.ENDED) {
+            focusOnPlay = true;
+            player.seekTo(0, true);
+          }
           player.playVideo();
           return;
         }
-        pending = start ?? pending;
-        if (loading) return;
+        focusOnPlay = true;
         loading = true;
+        watch.setAttribute("aria-busy", "true");
+        poster.setAttribute("aria-busy", "true");
         watch.querySelector("span").textContent = "Loading…";
         const holder = document.createElement("div");
         holder.id = "player";
@@ -1594,12 +1663,11 @@
       poster.setAttribute("role", "button");
       poster.setAttribute("aria-label", "Play the Short");
       poster.querySelector("b").hidden = true;
-      poster.onclick = event => { event.preventDefault(); play(undefined, true); };
+      poster.onclick = event => { event.preventDefault(); play(); };
       poster.onkeydown = event => { if (event.key === " ") poster.onclick(event); };
       watch.onclick = () => {
         if (ready && player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
-        else if (ready && player.getPlayerState() === YT.PlayerState.ENDED) play(0, true);
-        else play(undefined, !ready);
+        else play();
       };
       window.onYouTubeIframeAPIReady = () => {
         if (watch.hidden) return;
@@ -1610,7 +1678,6 @@
           events: {
             onReady: () => {
               if (watch.hidden) return;
-              clearTimeout(timeout);
               ready = true;
               focusMode.hidden = byId("story").hidden;
               if (document.activeElement === poster) watch.focus({ preventScroll: true });
@@ -1618,12 +1685,14 @@
               watch.querySelector("span").textContent = "Play with data";
               if (pending !== initialStart) player.seekTo(pending, true);
               if (!byId("story").hidden) player.playVideo();
+              else stopLoading();
             },
             onStateChange: ({ data }) => {
               if (!ready) return;
               clearInterval(timer);
               const playing = data === YT.PlayerState.PLAYING;
               const ended = data === YT.PlayerState.ENDED;
+              if (playing || ended || data === YT.PlayerState.PAUSED) stopLoading();
               if (playing) {
                 showView("story");
                 if (focusOnPlay) {
@@ -1643,6 +1712,7 @@
                 });
               }
             },
+            onAutoplayBlocked: fallback,
             onError: fallback
           }
         });

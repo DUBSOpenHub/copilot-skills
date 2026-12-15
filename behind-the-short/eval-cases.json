@@ -28,6 +28,10 @@
     "expected": ["Copy the exact selected frame without retouching or generating a portrait.", "Preserve the guest's name and exact caption fragment for screen readers without overlaying it twice.", "Keep the play button clear of faces and captions.", "Keep the YouTube thumbnail fallback.", "Reject folders, remote URLs and missing images."]
   },
   {
+    "id": "mobile", "kind": "edge", "input": "Make a phone preview with ten timed beats, a captioned portrait and optional stats.",
+    "expected": ["Keep all beats. Put full-width Play above the portrait and the chapter list beside it. Stack the list below the portrait on very narrow screens.", "Keep tap targets readable. Scroll the list to the current chapter without scrolling the page sideways.", "Preview the last fact and its source before loading YouTube. Support arrow keys, Home and End.", "Start at the selected time. Reveal an answer during initial buffering, then resume without losing the player.", "Keep playback controls and chapters at the bottom in phone focus view. Rotate, pause, seek, resume and exit without reloading the player."]
+  },
+  {
     "id": "unlisted", "kind": "edge", "input": "Prepare this take for internal sharing without a repository listing. Other drafts and source files are nearby.",
     "expected": ["Package only the chosen take and its assets. Do not create an index of takes.", "Keep notes, source recordings, unused images and sharing details out of the page.", "Never publish on generation or substitute a public link for an approved private host."]
   },

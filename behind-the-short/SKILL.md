@@ -4,7 +4,7 @@ metadata:
     github-path: skills/behind-the-short
     github-ref: refs/heads/main
     github-repo: https://github.com/github/behind-the-short
-    github-tree-sha: 948d1961bc0cdf4dc8bfc39072912543ed6ca6f4
+    github-tree-sha: 9b401b9a2f16b5f5baffc37d0d4b4b4754dafd05
 name: behind-the-short
 ---
 # Behind the Short
@@ -72,6 +72,11 @@ force a fixed chapter count or import another project's cast or branding.
 Use short labels, one fact and one or two active sentences per chapter.
 Always write "GitHub Copilot" in full.
 
+**Plan for phones.** Write a headline that fits about two lines at 375 px.
+Use one or two words for each chapter button. Put the detail in the fact,
+not the button. Shorten the wording before shrinking the type. Keep every
+verified beat, even if the chapter list needs to scroll.
+
 ## 4. Choose a graphic that explains each beat
 
 | Evidence | `visual` | Action |
@@ -86,7 +91,8 @@ Always write "GitHub Copilot" in full.
 | Percentage, ratio or minutes | Omit `visual` | A short `value` such as `75%`, `3/4` or `5 min` selects the dial. |
 
 Use text if no graphic fits. Never use generic blocks, imply a rising
-count without a time series or treat stars as users. Keep the controls
+count without a time series or treat stars as users. Show the supported
+value from the first frame. Animate the artwork, not the number. Keep the controls
 quiet: GitHub green for playback, blue for links, one accent for the
 current chapter. Reserve stronger colors for the artwork. Check icon and
 word spacing in each pill. Use a mascot only when it fits and was requested.
@@ -123,7 +129,9 @@ only for facts verified in the creator's own material or notes.
 ```
 
 **Cover.** Prefer an unaltered vertical frame from the actual Short.
-Compare a few frames at player size. If the creator picks a screenshot,
+Compare a few frames at phone size. Choose an expression and caption
+that fit the opening beat and make sense without the rest of the clip.
+If the creator picks a screenshot,
 match the person, expression, gesture and caption in nearby video frames,
 not just the rounded second. Honor that choice over a different hook.
 Use native resolution where possible. Do not generate or retouch a face,
@@ -205,15 +213,27 @@ chosen version. Keep confirmed evidence and unrelated changes. Use fresh
 names such as `brief-2.json` and `take-2`. Keep the branding and layout
 unless the creator requests a design change.
 
+Keep the template's phone layout. **Play with data** spans the page above
+the portrait. Timed chapter buttons sit beside it and move below it on
+very narrow screens. The graphic, fact and sources come before the speaker
+details. Keep optional views below the video. Do not copy demo-only tabs
+or force a story to have five chapters.
+
 ## 7. Review the result at playback size
 
-- Compare the cover with the chosen frame. Check the speaker, caption
-  and play control at phone and desktop widths in both themes. Keep
-  faces and captions clear. Look for clipped text and crowded labels.
-- Play from the cover. Exit focus with Escape without restarting. Try
-  jumping between chapters, pausing on a question, replaying and using
-  reduced motion. Watch every transition at normal speed. Check for
-  blank frames, abrupt cuts, rushed answers and a moving player.
+- Check the actual take in both themes at 320 and 375 px, in landscape,
+  on a tablet and on a desktop. Check the stacked layout below 312 px.
+  Compare the cover with the chosen frame. Keep the play control clear
+  of faces and captions. Check for clipped labels and sideways page scroll.
+- Before Play, tap the last chapter. The fact, graphic and citations
+  should change without starting the player. Try the arrow keys, Home
+  and End. Keep the active button visible and the targets easy to tap.
+- Play from that chapter using the cover or **Play with data**. Rotate
+  the phone. Keep the video, fact and bottom controls in reach. Pause,
+  change chapters and resume. Exit focus with Escape without restarting.
+  Check the direct YouTube link if playback fails.
+- Watch every transition at normal speed. Check for blank frames, abrupt
+  cuts, rushed answers and a moving player. Try replay and reduced motion.
 - Check dates, citations and the Repo link. If stars refresh, confirm
   Story and Stats agree and unrelated dates stay fixed. If there is an
   exercise, try a mismatch, a match, reset and return with the keyboard.
