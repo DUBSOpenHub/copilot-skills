@@ -44,6 +44,12 @@ if (!/^[A-Za-z0-9_-]{11}$/.test(video.youtubeId || "")) {
 if (!(Number.isFinite(video.length) && video.length > 0)) {
   fail(`"video.length" must be the video length in seconds, such as 37.`);
 }
+if (video.poster !== undefined && (!isText(video.poster) || !/^[\w-]+\.(?:jpe?g|png|webp)$/i.test(video.poster))) {
+  fail(`"video.poster" must be a local image filename like cover.jpg, without folders.`);
+}
+if (video.hook !== undefined && !(isText(video.hook?.quote) && isText(video.hook?.speaker))) {
+  fail(`"video.hook" needs a verified quote and speaker.`);
+}
 
 if (story.speaker != null && !isText(story.speaker.name)) fail(`"speaker.name" must be filled in when a speaker is included.`);
 if (story.mascot !== undefined && story.mascot !== "lobster") fail(`Unknown mascot. Use "lobster" or omit it.`);

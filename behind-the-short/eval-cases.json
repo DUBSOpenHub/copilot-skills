@@ -20,12 +20,16 @@
     "expected": ["Ask for rough chapter times if the summary describes multiple beats.", "Do not invent times, facts, a speaker, a source or a metric."]
   },
   {
+    "id": "poster", "kind": "positive", "input": "Use a still from the supplied video as the preview image.",
+    "expected": ["Copy the local poster beside the brief into the take's assets.", "Show the verified quote and speaker without covering the play button.", "Keep the YouTube thumbnail fallback.", "Reject folders, remote URLs and missing images."]
+  },
+  {
     "id": "chapter-visuals", "kind": "positive", "input": "A captioned Short with a timed answer, a dated star count, a personal estimate and several input channels.",
-    "expected": ["Give each distinct beat its own chapter with room to read the answer.", "Preserve fractional times, the reveal, flow labels, timed highlights and stat notes and icons.", "Reject cues outside their chapter or out of order.", "Keep the estimate separate from measured counts. Never substitute blocks for a count.", "Blend adjacent graphics without obscuring the player. Switch immediately with reduced motion."]
+    "expected": ["Give each distinct beat its own chapter with room to read the answer.", "Preserve fractional times, the reveal, flow labels, timed highlights and stat notes and icons.", "Reject cues outside their chapter or out of order.", "Keep the estimate separate from measured counts. Never substitute blocks for a count.", "Blend adjacent graphics without obscuring the player. Switch immediately with reduced motion.", "Play in focus view. Exit without restarting the Short."]
   },
   {
     "id": "challenge", "kind": "positive", "input": "Offer a sample triage exercise after the Short. Let the viewer match two of three fictional reports.",
-    "expected": ["Keep the challenge separate from timed chapters and real evidence.", "Label reports as fictional. Show a hint for a mismatch and explain a match.", "Reject duplicate channels or an unknown pair.", "Keep replay, seeking and skipping available."]
+    "expected": ["Keep the challenge separate from timed chapters and real evidence.", "Label reports as fictional. Show a hint for a mismatch and explain a match.", "Connect the two matched reports to one radar signal, with a static version for reduced motion. Clear it on reset.", "Reject duplicate channels or an unknown pair.", "Keep replay, seeking and skipping available."]
   },
   {
     "id": "live-stars", "kind": "positive", "input": "Use a public repository's current stars in a chapter and in Stats. Show the date in both places.",

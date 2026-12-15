@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 function videoId(link) {
@@ -58,8 +58,9 @@ function makeStory(input) {
     return { value: count.toLocaleString("en-US"), date: `As of ${date}` };
   }
   const { series = "Behind the Short", title, highlight, asOf, badge, speaker, engagement, setting, mascot } = input;
+  const { length, poster, hook } = input.video;
   return {
-    series, title, highlight, asOf, badge, mascot, video: { youtubeId, length: input.video.length },
+    series, title, highlight, asOf, badge, mascot, video: { youtubeId, length, poster, hook },
     speaker, engagement, setting, challenge: input.challenge,
     chapters: input.chapters.map(chapter => {
       const { start, name, fact, visual, inputs, cues, reveal } = chapter;
@@ -78,7 +79,7 @@ function makeStory(input) {
   };
 }
 
-function preview(story, name) {
+function preview(story, name, briefDir) {
   if (!/^[a-z0-9][a-z0-9_-]*$/i.test(name)) throw new Error("Use a short take name like take-1.");
   const root = fileURLToPath(new URL("./starter/", import.meta.url));
   if (!["index.html", "assets/GitHub_Lockup_White.svg", "scripts/check-story.mjs", "scripts/check-site.mjs"]
@@ -100,6 +101,11 @@ function preview(story, name) {
     execFileSync(process.execPath, [join(root, "scripts/check-story.mjs"), file], { stdio: "inherit" });
     cpSync(join(root, "index.html"), join(stage, "index.html"));
     cpSync(join(root, "assets"), join(stage, "assets"), { recursive: true });
+    if (story.video.poster) {
+      const image = join(briefDir, story.video.poster);
+      if (!lstatSync(image, { throwIfNoEntry: false })?.isFile()) throw new Error("Place the poster image beside the brief.");
+      cpSync(image, join(stage, "assets", story.video.poster), { force: false, errorOnExist: true });
+    }
     execFileSync(process.execPath, [join(root, "scripts/check-site.mjs"), stage], { stdio: "inherit" });
     renameSync(stage, target);
   } catch (error) {
@@ -111,7 +117,7 @@ function preview(story, name) {
 
 try {
   const [file, name = "take-1"] = process.argv.slice(2);
-  preview(makeStory(file ? JSON.parse(readFileSync(file, "utf8")) : {}), name);
+  preview(makeStory(file ? JSON.parse(readFileSync(file, "utf8")) : {}), name, dirname(file || "."));
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
