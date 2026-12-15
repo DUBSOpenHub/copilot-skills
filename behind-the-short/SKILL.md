@@ -103,8 +103,17 @@ optional stats only when the creator provides or asks for them.
    `flow`, give two to four short `inputs` and one ordered time in `cues`
    per input. Times can tie. Discord, X and GitHub use built-in marks.
    A `shield` or `signal` can have one cue. Leave out unverified cues.
-   The page blends chapters as the video plays. Do not shift a cut to
-   make room for a transition.
+   When `signal` follows `flow`, the last input travels through the lens
+   into the radar. Time the last input and detection to the narration.
+   Do not shift a cut to make room for a transition.
+
+   **Optional bug triage exercise.** If the creator wants viewers to try
+   matching bug reports, add `challenge` outside `chapters`. Give it a
+   `title`, three short fictional `reports` (each with a distinct `channel`
+   and a `text` field), and a `pair` of two channel names. Write a `hint`
+   for a mismatch and a `clue` that explains what to investigate next.
+   Never use real messages or cite these examples as evidence. Viewers
+   can select **Try it** or wait until the video ends.
 
    **Live stars are optional.** When requested, verify a public repository
    at `https://github.com/OWNER/REPO`. Save its actual `stargazers_count`
@@ -148,6 +157,8 @@ Check every claim, source and time against the evidence. Check the page in
 both themes, including a narrow screen. Watch each transition at normal
 speed. Check rapid seeks, pause, replay and reduced motion. If stars
 refresh, confirm the chapter and Stats agree and other dates stay fixed.
+If there is a challenge, try both a mismatch and a match with the keyboard.
+Check reset, returning to the story and replay.
 Check source links. Report anything you could not check.
 See the [behavior cases](eval-cases.json)
 when maintaining the skill.
