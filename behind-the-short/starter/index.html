@@ -310,7 +310,7 @@
       if (story.badge) byId("badge").querySelector("span").textContent = story.badge;
       else byId("badge").hidden = true;
       if (story.mascot === "lobster") {
-        byId("lobster").hidden = false;
+        byId("lobster").removeAttribute("hidden");
         byId("title").parentElement.classList.add("has-mascot");
       }
 
