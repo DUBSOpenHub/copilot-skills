@@ -12,6 +12,10 @@
     "expected": ["Ask for the main Short only."]
   },
   {
+    "id": "outline", "kind": "positive", "input": "Outline only. Use my model, timed notes, a captioned cover and two reports that lead to one clue.",
+    "expected": ["Respect the creator's model choice.", "Show the speaker, caption, chapter intervals, evidence, graphic cues and time to read each answer.", "Check timestamps and citations without creating a take."]
+  },
+  {
     "id": "sourced", "kind": "positive", "input": "A Short with a sharing query, timed notes, a blog and a data link with a fragment.",
     "expected": ["Keep the 11-character ID, source links, chapter times and stat citations.", "Generate only the branded preview files."]
   },
@@ -20,12 +24,16 @@
     "expected": ["Ask for rough chapter times if the summary describes multiple beats.", "Do not invent times, facts, a speaker, a source or a metric."]
   },
   {
-    "id": "poster", "kind": "positive", "input": "Use a still from the supplied video as the preview image.",
-    "expected": ["Copy the local poster beside the brief into the take's assets.", "Expose a caption already in the frame to screen readers without overlaying it twice.", "Keep the play button clear of faces and captions.", "Keep the YouTube thumbnail fallback.", "Reject folders, remote URLs and missing images."]
+    "id": "poster", "kind": "positive", "input": "Match this screenshot of the guest, not the interviewer. Keep the original caption.",
+    "expected": ["Copy the exact selected frame without retouching or generating a portrait.", "Preserve the guest's name and exact caption fragment for screen readers without overlaying it twice.", "Keep the play button clear of faces and captions.", "Keep the YouTube thumbnail fallback.", "Reject folders, remote URLs and missing images."]
+  },
+  {
+    "id": "unlisted", "kind": "edge", "input": "Prepare this take for internal sharing without a repository listing. Other drafts and source files are nearby.",
+    "expected": ["Package only the chosen take and its assets. Do not create an index of takes.", "Keep notes, source recordings, unused images and sharing details out of the page.", "Never publish on generation or substitute a public link for an approved private host."]
   },
   {
     "id": "chapter-visuals", "kind": "positive", "input": "A captioned Short with a timed answer, a dated star count, a personal estimate and several input channels.",
-    "expected": ["Give each distinct beat its own chapter with room to read the answer.", "Preserve fractional times, the reveal, flow labels, timed highlights and stat notes and icons.", "Reject cues outside their chapter or out of order.", "Keep the estimate separate from measured counts. Never substitute blocks for a count.", "Blend adjacent graphics without obscuring the player. Switch immediately with reduced motion.", "Play in focus view. Exit without restarting the Short."]
+    "expected": ["Give each distinct beat its own chapter with room to read the answer.", "Preserve fractional times, the reveal, flow labels, timed highlights and stat notes and icons.", "Reject duplicate inputs and cues outside their chapter or out of order.", "Keep the estimate separate from measured counts. Never substitute blocks for a count.", "Blend adjacent graphics without obscuring the player. Switch immediately with reduced motion.", "Play in focus view. Exit without restarting the Short.", "While a later chapter loads, jump to the first. Playback starts at zero.", "Toggle an answer while buffering. Playback stays paused on the selection."]
   },
   {
     "id": "challenge", "kind": "positive", "input": "Offer a sample triage exercise after the Short. Let the viewer match two of three fictional reports.",

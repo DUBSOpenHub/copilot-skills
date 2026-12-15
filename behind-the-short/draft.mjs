@@ -79,14 +79,44 @@ function makeStory(input) {
   };
 }
 
-function preview(story, name, briefDir) {
-  if (!/^[a-z0-9][a-z0-9_-]*$/i.test(name)) throw new Error("Use a short take name like take-1.");
+function outline(story) {
+  console.log([story.title, story.highlight].filter(Boolean).join(" "));
+  const { hook, length } = story.video;
+  if (hook) console.log(`Cover (${hook.inFrame ? "original caption" : "quote"}): ${hook.speaker}: ${hook.quote}`);
+  const labels = new Map(story.sources.map(source => [source.id, source.label]));
+  console.log("Time | Chapter | Claim | Graphic and cues | Evidence");
+  for (const [i, chapter] of story.chapters.entries()) {
+    const { start, name, value, fact, text, visual, inputs, cues, reveal, sources } = chapter;
+    const end = story.chapters[i + 1]?.start ?? length;
+    const evidence = sources.length ? sources.map(id => labels.get(id)).join(", ") : "creator notes";
+    const claim = [value, fact].filter(Boolean).join(" ");
+    let action = visual ?? (value ? "value" : "text");
+    if (inputs) action += ": " + inputs.map((label, j) => cues ? `${label} at ${cues[j]}s` : label).join(", ");
+    else if (cues) action += ` at ${cues[0]}s`;
+    if (visual === "flow" && story.chapters[i + 1]?.visual === "signal") action += " -> radar";
+    console.log(`${start}-${end}s | ${name} | ${claim} - ${text} | ${action} | ${evidence}`);
+    if (reveal) {
+      const hold = Number((end - reveal.at).toFixed(3));
+      console.log(`  ${reveal.prompt} -> ${reveal.at}s: ${reveal.fact} - ${reveal.text} (${hold}s to read)`);
+    }
+  }
+  if (story.challenge) console.log(`After playback (optional): ${story.challenge.title}`);
+}
+
+function preview(story, name, briefDir, outlineOnly) {
   const root = fileURLToPath(new URL("./starter/", import.meta.url));
   if (!["index.html", "assets/GitHub_Lockup_White.svg", "scripts/check-story.mjs", "scripts/check-site.mjs"]
     .every(file => existsSync(join(root, file)))) {
     throw new Error("Reinstall the complete behind-the-short skill to restore the branded layout.");
   }
 
+  const data = JSON.stringify(story, null, 2).replaceAll("<", "\\u003c");
+  const script = `window.STORY = ${data};\n`;
+  execFileSync(process.execPath, [join(root, "scripts/check-story.mjs"), "-"],
+    { input: script, stdio: ["pipe", outlineOnly ? "ignore" : "inherit", "inherit"] });
+  if (outlineOnly) return outline(story);
+
+  if (!/^[a-z0-9][a-z0-9_-]*$/i.test(name)) throw new Error("Use a short take name like take-1.");
   const target = join("_site", name);
   if (lstatSync("_site", { throwIfNoEntry: false })?.isSymbolicLink()) throw new Error("_site must be a local folder.");
   mkdirSync("_site", { recursive: true });
@@ -95,10 +125,7 @@ function preview(story, name, briefDir) {
   // Only expose a take once the whole story and its page have passed the starter checks.
   const stage = mkdtempSync(join("_site", ".draft-"));
   try {
-    const file = join(stage, "story.js");
-    const data = JSON.stringify(story, null, 2).replaceAll("<", "\\u003c");
-    writeFileSync(file, `window.STORY = ${data};\n`, { flag: "wx" });
-    execFileSync(process.execPath, [join(root, "scripts/check-story.mjs"), file], { stdio: "inherit" });
+    writeFileSync(join(stage, "story.js"), script, { flag: "wx" });
     cpSync(join(root, "index.html"), join(stage, "index.html"));
     cpSync(join(root, "assets"), join(stage, "assets"), { recursive: true });
     if (story.video.poster) {
@@ -116,8 +143,9 @@ function preview(story, name, briefDir) {
 }
 
 try {
-  const [file, name = "take-1"] = process.argv.slice(2);
-  preview(makeStory(file ? JSON.parse(readFileSync(file, "utf8")) : {}), name, dirname(file || "."));
+  const outlineOnly = process.argv[2] === "--outline";
+  const [file, name = "take-1"] = process.argv.slice(outlineOnly ? 3 : 2);
+  preview(makeStory(file ? JSON.parse(readFileSync(file, "utf8")) : {}), name, dirname(file || "."), outlineOnly);
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

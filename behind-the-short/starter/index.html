@@ -1445,7 +1445,7 @@
         reveal.textContent = active ? "Back to the question" : chapter.reveal?.prompt ?? "";
       }
       reveal.onclick = () => {
-        if (ready && timer) {
+        if (ready) {
           clearInterval(timer);
           timer = null;
           player.pauseVideo();
@@ -1603,9 +1603,10 @@
       };
       window.onYouTubeIframeAPIReady = () => {
         if (watch.hidden) return;
+        const initialStart = Math.floor(pending);
         player = new YT.Player("player", {
           videoId: video.youtubeId,
-          playerVars: { playsinline: 1, rel: 0, origin: location.origin, start: Math.floor(pending) },
+          playerVars: { playsinline: 1, rel: 0, origin: location.origin, start: initialStart },
           events: {
             onReady: () => {
               if (watch.hidden) return;
@@ -1615,7 +1616,7 @@
               if (document.activeElement === poster) watch.focus({ preventScroll: true });
               poster.hidden = true;
               watch.querySelector("span").textContent = "Play with data";
-              if (pending) player.seekTo(pending, true);
+              if (pending !== initialStart) player.seekTo(pending, true);
               if (!byId("story").hidden) player.playVideo();
             },
             onStateChange: ({ data }) => {

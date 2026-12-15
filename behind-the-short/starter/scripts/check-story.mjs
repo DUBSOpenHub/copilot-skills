@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Checks story.js for common mistakes before you publish.
-// Usage: node scripts/check-story.mjs [path/to/story.js]
+// Usage: node scripts/check-story.mjs [path/to/story.js|-]
 
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -17,7 +17,7 @@ const isHttps = value => {
 let story;
 try {
   const sandbox = { window: {} };
-  vm.runInNewContext(readFileSync(file, "utf8"), sandbox, { filename: file });
+  vm.runInNewContext(readFileSync(file === "-" ? 0 : file, "utf8"), sandbox, { filename: file });
   story = sandbox.window.STORY;
 } catch (error) {
   console.error(`✗ story.js has a syntax error. Check commas, quotes, and brackets.\n  ${error.message}`);
@@ -125,10 +125,11 @@ if (!Array.isArray(chapters) || chapters.length === 0) {
         !Number.isSafeInteger(Number(chapter.value.replace(/[~≈,]/g, ""))))) {
       fail(`${where} needs a whole star count, not an abbreviation or range.`);
     }
-    if (chapter.inputs !== undefined && (chapter.visual !== "flow" ||
+    if ((chapter.visual === "flow" || chapter.inputs !== undefined) && (chapter.visual !== "flow" ||
         !Array.isArray(chapter.inputs) || chapter.inputs.length < 2 || chapter.inputs.length > 4 ||
-        !chapter.inputs.every(label => isText(label) && label.length <= 12))) {
-      fail(`${where} needs a flow visual and two to four short input labels (up to 12 characters).`);
+        !chapter.inputs.every(label => isText(label) && label.length <= 12) ||
+        new Set(chapter.inputs.map(label => label.trim().toLowerCase())).size !== chapter.inputs.length)) {
+      fail(`${where} needs a flow visual and two to four distinct input labels (up to 12 characters).`);
     }
     const end = chapters[i + 1]?.start ?? video.length;
     if (chapter.cues !== undefined) {
