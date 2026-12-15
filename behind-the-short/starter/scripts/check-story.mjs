@@ -50,6 +50,9 @@ if (video.poster !== undefined && (!isText(video.poster) || !/^[\w-]+\.(?:jpe?g|
 if (video.hook !== undefined && !(isText(video.hook?.quote) && isText(video.hook?.speaker))) {
   fail(`"video.hook" needs a verified quote and speaker.`);
 }
+if (video.hook?.inFrame !== undefined && (typeof video.hook.inFrame !== "boolean" || (video.hook.inFrame && !video.poster))) {
+  fail(`"video.hook.inFrame" must be true or false. A caption in the frame needs a local poster.`);
+}
 
 if (story.speaker != null && !isText(story.speaker.name)) fail(`"speaker.name" must be filled in when a speaker is included.`);
 if (story.mascot !== undefined && story.mascot !== "lobster") fail(`Unknown mascot. Use "lobster" or omit it.`);

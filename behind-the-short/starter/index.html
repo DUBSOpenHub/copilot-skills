@@ -92,6 +92,13 @@
     .screen > a[role="button"] span { padding: 20px; background: #ffffffed; color: var(--ink); font-size: 30px; box-shadow: 0 5px 32px #0004; }
     #fallback { container-type: inline-size; }
     #fallback:has(#hook:not([hidden])) > span { top: 4%; }
+    #fallback.captioned > span { top: 38%; padding: 10px; font-size: 14px; }
+    #fallback.captioned[role="button"] > span {
+      top: 8.5%; height: clamp(38px, 15cqw, 48px); aspect-ratio: 1.44; justify-content: center;
+      background: #ff0033; color: white; font-size: clamp(22px, 8cqw, 28px);
+      border: 0; border-radius: 20% / 29%; padding: 0; backdrop-filter: none;
+    }
+    #fallback.captioned[role="button"]:hover > span { background: #d9002b; }
     #hook {
       position: absolute; inset: 47% 0 0; display: flex; flex-direction: column; justify-content: end;
       padding: 0 7.5cqw 10cqw; gap: 4cqw; background: linear-gradient(transparent, #0d1117 38%, #090e15);
@@ -999,13 +1006,15 @@
         const hook = byId("hook");
         hook.querySelector("q").textContent = video.hook.quote;
         hook.querySelector("small").textContent = video.hook.speaker;
-        hook.hidden = false;
+        hook.hidden = video.hook.inFrame === true;
+        poster.classList.toggle("captioned", hook.hidden);
         poster.setAttribute("aria-describedby", "hook");
       }
       const thumbnail = `https://i.ytimg.com/vi/${encodeURIComponent(video.youtubeId)}/`;
       const covers = [thumbnail + "maxresdefault.jpg", thumbnail + "hqdefault.jpg"];
       if (video.poster) covers.unshift(`assets/${video.poster}`);
       image.onerror = () => {
+        poster.classList.remove("captioned");
         if (covers.length) image.src = covers.shift();
         else image.hidden = true;
       };
