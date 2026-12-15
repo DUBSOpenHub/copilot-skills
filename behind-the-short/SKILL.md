@@ -60,7 +60,9 @@ optional stats only when the creator provides or asks for them.
    `balance` for a tradeoff. The layout uses
    a dial for a supported percentage, ratio or short duration. Leave a
    chapter text-only rather than force an unrelated visual. Counts do not
-   turn into stacks of blocks.
+   turn into stacks of blocks. Use the template's GitHub color accents and
+   motion to distinguish chapters. Do not animate counts as if they were
+   changing or plot unlike metrics on one scale. Preserve reduced motion.
 
 4. Use Node.js 22 in the creator's chosen folder. No repository is required.
    Resolve `SKILL_DIR` to the directory containing this skill and `draft.mjs`.
