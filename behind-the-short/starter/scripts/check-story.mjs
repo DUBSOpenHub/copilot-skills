@@ -48,6 +48,19 @@ if (!(Number.isFinite(video.length) && video.length > 0)) {
 if (story.speaker != null && !isText(story.speaker.name)) fail(`"speaker.name" must be filled in when a speaker is included.`);
 if (story.mascot !== undefined && story.mascot !== "lobster") fail(`Unknown mascot. Use "lobster" or omit it.`);
 
+if (story.challenge !== undefined) {
+  const { title, reports, pair, hint, clue } = story.challenge ?? {};
+  if (![title, hint, clue].every(isText)) fail("A challenge needs a title, a hint and a shared clue.");
+  if (!Array.isArray(reports) || reports.length !== 3 ||
+      !reports.every(r => isText(r?.channel) && isText(r.text)) ||
+      new Set(reports.map(r => r.channel.trim().toLowerCase())).size !== 3) {
+    fail("A challenge needs three example reports with text and distinct channel names.");
+  } else if (!Array.isArray(pair) || pair.length !== 2 || pair[0] === pair[1] ||
+      !pair.every(name => reports.some(r => r.channel === name))) {
+    fail("The challenge pair must name two different report channels.");
+  }
+}
+
 const sourceIds = new Set();
 const starSources = new Set();
 for (const [i, source] of (story.sources || []).entries()) {

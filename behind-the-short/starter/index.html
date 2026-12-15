@@ -128,7 +128,7 @@
     .chapters button[aria-current="false"] .bar { background: var(--muted); opacity: .55; }
     .chapters button[aria-current="true"] time::after { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin: 0 0 2px 8px; }
 
-    #story, .stats { grid-area: stage; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; }
+    #story, .stats, #challenge { grid-area: stage; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; }
     #story { display: flex; }
     .panel { display: flex; align-items: center; width: 100%; min-height: 290px; gap: clamp(12px, 1.5vw, 24px); padding: 24px clamp(20px, 2.3vw, 36px) 24px 12px; border-radius: inherit; background: radial-gradient(ellipse 50% 100% at 16% 50%, color-mix(in srgb, var(--tone) 8%, transparent), transparent); }
     [data-visual] { --tone: var(--accent); }
@@ -146,6 +146,18 @@
     #key { font: 500 12px/1.4 var(--mono); color: var(--muted); text-align: center; margin-top: 6px; }
     #channels text, #channels use { fill: var(--text); }
     #channels text { font: 580 23px "Mona Sans", sans-serif; letter-spacing: .01em; }
+    #lens, #report-dot, #report-path { display: none; }
+    .linked :is(#lens, #report-dot) {
+      display: block; position: absolute; border-radius: 50%; aspect-ratio: 1; transform: translate(-50%, -50%);
+    }
+    #lens { left: 80%; top: 50%; width: 28.75%; border: 2px solid currentColor; }
+    #report-dot {
+      left: 78.44%; top: 47.92%; width: 4%; background: var(--amber);
+      box-shadow: 0 0 0 3px var(--surface), 0 0 14px var(--amber);
+    }
+    [data-visual="signal"] #lens { left: 50%; width: 69.55%; }
+    [data-visual="signal"] #report-dot { left: 65.72%; top: 32.61%; opacity: 0; }
+    .linked :is(#visual-flow, #visual-signal) .rim { stroke: none; }
     .orbit, .sweep, #star { transform-origin: 160px 120px; }
     .revealed[data-visual="stars"] { --tone: var(--blue); }
     .revealed[data-visual="balance"] { --tone: var(--accent); }
@@ -164,10 +176,13 @@
     @media (prefers-reduced-motion: no-preference) {
       /* Keep the playing video and the chapter rail out of the snapshots. */
       :root { view-transition-name: none; }
-      #panel, .stats { view-transition-name: chapter; }
+      #panel, .stats, #challenge { view-transition-name: chapter; }
       #graphic { view-transition-name: artwork; }
+      #lens { view-transition-name: lens; }
+      #report-dot { view-transition-name: report; }
       ::view-transition { pointer-events: none; }
-      ::view-transition-group(chapter), ::view-transition-group(artwork) {
+      ::view-transition-group(chapter), ::view-transition-group(artwork),
+      ::view-transition-group(lens), ::view-transition-group(report) {
         animation-duration: .54s;
         animation-timing-function: cubic-bezier(.22,.74,.25,1);
       }
@@ -188,6 +203,11 @@
       .beacon { animation: detect var(--tail) var(--lead) ease-out both; }
       #channels .travel { animation: transmit calc(var(--cycle) - var(--offset)) var(--offset) cubic-bezier(.2,.6,.4,1) both; }
       #channels rect { animation: highlight calc(var(--cycle) - var(--offset)) var(--offset) ease-out both; }
+      .linked #visual-flow:not([hidden]) #report-path {
+        display: block; animation: dispatch var(--flight) var(--send) ease-in-out both;
+      }
+      [data-visual="flow"] .linked #report-dot { animation: receive var(--flight) var(--send) linear both; }
+      [data-visual="signal"] .linked #report-dot { animation: pinpoint .32s var(--lead) ease-out both; }
       .sweep { animation: sweep var(--lead) linear both; }
       .ping { animation: ping calc(var(--tail) / 2) var(--lead) ease-out 2 both; }
       .beam, .pan { animation: weigh var(--lead) ease-in-out both, decide var(--tail) var(--lead) ease-in-out forwards; }
@@ -218,6 +238,14 @@
     @keyframes pulse { 50% { transform: scale(1.07); opacity: .7; } }
     @keyframes travel { to { stroke-dashoffset: -228; } }
     @keyframes transmit { from { stroke-dashoffset: 12; } to { stroke-dashoffset: -100; } }
+    @keyframes dispatch {
+      0% { stroke-dashoffset: 0; opacity: 0; }
+      12% { opacity: 1; }
+      76% { stroke-dashoffset: -100; opacity: 1; }
+      82%, 100% { stroke-dashoffset: -100; opacity: 0; }
+    }
+    @keyframes receive { 0%, 75% { opacity: 0; } 81%, 100% { opacity: 1; } }
+    @keyframes pinpoint { from { opacity: 1; } to { opacity: 0; transform: translate(-50%,-50%) scale(.35); } }
     @keyframes highlight { 0% { stroke-opacity: .35; } 20% { stroke-opacity: 1; fill: var(--soft); } 100% { stroke-opacity: 1; } }
     @keyframes sweep { from { transform: rotate(-315deg); } to { transform: rotate(-40deg); } }
     @keyframes detect { 0% { opacity: .2; transform: scale(.65); } 17% { opacity: 1; transform: scale(1.08); } 36%, 100% { opacity: 1; transform: scale(1); } }
@@ -257,6 +285,52 @@
     .stats .cite a:only-child::before { content: ""; position: absolute; inset: -6px; border-radius: 10px; }
     .stats .cite a:only-child:hover::before { background: color-mix(in srgb, var(--tone) 6%, transparent); }
     .stats .cite a:only-child:focus-visible::before { outline: 2px solid var(--tone); }
+    #challenge {
+      --tone: var(--blue);
+      display: grid; align-content: center; gap: 12px; min-width: 0;
+      padding: 18px clamp(18px, 2vw, 32px);
+      background-image: radial-gradient(ellipse at 10% 0, color-mix(in srgb, var(--tone) 9%, transparent), transparent 62%);
+    }
+    #challenge[data-result="match"] { --tone: var(--accent); }
+    #challenge[data-result="retry"] { --tone: var(--amber); }
+    #challenge header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 12px; }
+    #challenge h2 { grid-column: 1; font-size: clamp(24px, 2.25vw, 34px); line-height: 1.12; letter-spacing: -.025em; font-weight: 610; margin: 0; text-wrap: balance; }
+    #skip { grid-area: 1 / 2 / 3 / 3; }
+    #challenge p { margin: 0; }
+    #challenge .case-label {
+      display: flex; align-items: center; gap: 8px; color: var(--tone);
+      font: 550 12px var(--mono); letter-spacing: .075em; text-transform: uppercase;
+    }
+    .case-label svg { font-size: 17px; }
+    #challenge .case-link { flex: none; min-width: 48px; min-height: 48px; color: var(--link); padding: 0 4px; }
+    .case-link:hover { text-decoration: underline; }
+    #reports { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    #reports button {
+      display: grid; grid-template-columns: 1fr auto; gap: 10px; align-content: start; align-items: center;
+      text-align: left; color: var(--text); border: 1px solid var(--border); border-radius: 14px;
+      background: var(--bg); font-size: 16px; font-weight: 450; line-height: 1.4; padding: 16px;
+    }
+    #reports button:hover { border-color: var(--tone); }
+    #reports button[aria-pressed="true"] {
+      border-color: var(--tone); box-shadow: inset 0 0 0 1px var(--tone);
+      background: color-mix(in srgb, var(--tone) 10%, var(--bg));
+    }
+    #reports strong { display: flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 620; }
+    #reports strong svg { width: 21px; height: 21px; fill: currentColor; }
+    #reports .check { width: 21px; height: 21px; border-radius: 50%; border: 1.5px solid var(--muted); padding: 2px; stroke: transparent; }
+    #reports [aria-pressed="true"] .check { background: var(--tone); border-color: transparent; stroke: var(--bg); }
+    #reports button span { grid-column: 1 / -1; }
+    .response {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border-top: 1px solid var(--border); min-height: 58px; padding-top: 8px; font-size: 15px; scroll-margin-bottom: 24px;
+    }
+    #verdict { color: var(--tone); font-weight: 620; }
+    @media (prefers-reduced-motion: no-preference) {
+      #reports button { transition: background-color .2s, border-color .2s, box-shadow .2s; }
+      #reports [aria-pressed="true"] .check { animation: tick .25s ease-out; }
+      #challenge[data-result] #feedback { animation: rise .26s ease-out; }
+    }
+    @keyframes tick { from { transform: scale(.55); } 65% { transform: scale(1.1); } }
     .more { grid-area: more; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 12px; align-self: start; margin-top: 16px; }
     .more a { display: flex; align-items: center; gap: 12px; color: inherit; padding: 12px 16px; border: 1px solid var(--border); border-radius: 14px; font-size: 15px; font-weight: 550; text-decoration: none; }
     .more a:hover { background: var(--surface); border-color: var(--link); }
@@ -322,6 +396,17 @@
       #reveal:not([hidden]) + .cite { margin-top: 4px; }
       .cite a { min-height: 48px; }
       #watch { padding-inline: 12px; }
+      .toolbar:has(#show-challenge:not([hidden])) [aria-pressed] { padding-inline: 6px; min-width: 48px; justify-content: center; }
+      #challenge { gap: 10px; padding: 16px; }
+      #reports { grid-template-columns: 1fr; gap: 8px; }
+      #reports button { grid-template-columns: 24px 1fr 22px; gap: 10px; padding: 10px 12px; min-height: 56px; font-size: 15px; }
+      #reports button span { grid-column: 2; grid-row: 1; }
+      #reports strong:has(svg) { font-size: 0; gap: 0; }
+      #reports strong:not(:has(svg)) { grid-column: 1 / 3; }
+      #reports strong:not(:has(svg)) ~ span { grid-area: 2 / 1 / 3 / -1; }
+      #challenge .case-label { font-size: 11px; }
+      #challenge h2 { font-size: 21px; }
+      #challenge #instructions, .response { font-size: 14px; }
     }
     @media (max-width: 650px) {
       body { width: calc(100% - 32px); }
@@ -353,7 +438,7 @@
       .chapters button[aria-current="true"] { background: color-mix(in srgb, var(--tone) 8%, transparent); }
       .chapters time { font-size: 11px; }
       .chapters b { font-size: 14px; }
-      #story, .stats { margin-top: 14px; border-radius: 16px; }
+      #story, .stats, #challenge { margin-top: 14px; border-radius: 16px; }
       .panel { min-height: 210px; padding: 16px 14px; gap: 12px; }
       #graphic { width: 40%; }
       .panel[data-visual="flow"] #graphic { width: 50%; }
@@ -380,6 +465,10 @@
       #channels text { font-size: 24px; }
     }
     @media (max-width: 480px) {
+      #challenge header { row-gap: 0; margin-top: -10px; }
+      #skip { grid-row: 1; }
+      #challenge h2 { grid-column: 1 / -1; }
+      .response { min-height: 70px; }
       .panel { padding-top: 10px; }
       .panel:has(#reveal:not([hidden])) { align-content: start; }
       #reveal { margin-top: 8px; }
@@ -414,6 +503,8 @@
     <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
     <symbol id="columns" viewBox="0 0 24 24"><path d="M5 20V9m7 11V4m7 16v-6" stroke-width="3"/></symbol>
     <symbol id="wave" viewBox="0 0 24 24"><path d="M2 11v2m4-6v10m4-14v18m4-12v6m4-10v14m4-9v4"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m12 12 9-9"/></symbol>
+    <symbol id="tick" viewBox="0 0 16 16"><path d="m3 8 3 3 7-7"/></symbol>
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
     <symbol id="moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></symbol>
     <symbol id="stat-star" viewBox="0 0 24 24"><path d="m12 2.5 3 6.3 7 .9-5.1 4.9 1.3 6.9L12 18l-6.2 3.5 1.3-6.9L2 9.7l7-.9Z"/></symbol>
@@ -493,6 +584,7 @@
         <button id="watch" hidden><svg class="icon"><use href="#play"/></svg><span>Play with data</span><time></time></button>
         <button id="show-story" aria-pressed="true" aria-controls="story"><svg class="icon"><use href="#wave"/></svg>Story</button>
         <button id="show-stats" aria-pressed="false" aria-controls="stats"><svg class="icon"><use href="#columns"/></svg>Stats</button>
+        <button id="show-challenge" aria-pressed="false" aria-controls="challenge" hidden><svg class="icon" aria-hidden="true"><use href="#target"/></svg>Try it</button>
       </div>
       <ol class="chapters" id="chapters" aria-label="Chapters"></ol>
       <div id="story">
@@ -576,14 +668,15 @@
               </g>
               <g id="visual-flow">
                 <g id="channels"/>
-                <circle cx="256" cy="120" r="46" fill="url(#glass)" stroke="currentColor" stroke-width="2"/>
+                <circle class="rim" cx="256" cy="120" r="46" fill="url(#glass)" stroke="currentColor" stroke-width="2"/>
                 <g fill="var(--surface)" stroke="currentColor" stroke-width="5">
                   <circle cx="251" cy="115" r="17"/><path d="m264 128 13 13"/>
                 </g>
+                <path id="report-path" pathLength="100" stroke="var(--amber)" stroke-width="12" stroke-dasharray="0 200"/>
               </g>
               <g id="visual-signal">
                 <g stroke="currentColor" stroke-opacity=".45">
-                  <circle cx="160" cy="120" r="104"/><circle cx="160" cy="120" r="78"/>
+                  <circle class="rim" cx="160" cy="120" r="104"/><circle cx="160" cy="120" r="78"/>
                   <circle cx="160" cy="120" r="50"/><circle cx="160" cy="120" r="110" stroke-dasharray="1 6" stroke-width="5"/>
                   <path d="M43 120h234M160 4v232M87 47l146 146M87 193 233 47"/>
                 </g>
@@ -626,6 +719,8 @@
                 <circle cx="160" cy="45" r="10" stroke="currentColor" stroke-width="5" fill="var(--surface)"/>
               </g>
             </svg>
+            <span id="lens"></span>
+            <span id="report-dot"></span>
             <div id="key" hidden></div>
           </div>
           <div class="copy">
@@ -638,6 +733,19 @@
         </article>
       </div>
       <ul class="stats" id="stats" hidden></ul>
+      <section id="challenge" aria-labelledby="challenge-title" hidden>
+        <header>
+          <p id="case-kind" class="case-label"><svg class="icon" aria-hidden="true"><use href="#target"/></svg>Fictional reports</p>
+          <h2 id="challenge-title" tabindex="-1" aria-describedby="case-kind instructions"></h2>
+          <button id="skip" class="case-link">Back to story</button>
+        </header>
+        <p id="instructions">Pick two reports that might describe the same bug.</p>
+        <div id="reports" role="group" aria-labelledby="instructions"></div>
+        <div class="response">
+          <p id="feedback" role="status" aria-atomic="true"><strong id="verdict"></strong> <span id="clue"></span></p>
+          <button id="reset" class="case-link" hidden>Reset</button>
+        </div>
+      </section>
     </section>
     <nav class="more" id="more" aria-label="Learn more"></nav>
   </main>
@@ -774,14 +882,18 @@
       }
       remaining(0);
 
+      const viewButtons = document.querySelectorAll(".toolbar [aria-controls]");
+      const stage = () => document.querySelector(".data > :is(#story, #stats, #challenge):not([hidden])");
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+      function bringIntoView(element, block) {
+        element.scrollIntoView({ block, behavior: reducedMotion.matches ? "instant" : "smooth" });
+      }
       function frameStory() {
         if (!matchMedia("(max-width: 650px)").matches) return;
         const top = document.querySelector(".toolbar").getBoundingClientRect().top;
-        const stage = byId("story").hidden ? byId("stats") : byId("story");
-        const overflow = stage.getBoundingClientRect().bottom - innerHeight;
+        const overflow = stage().getBoundingClientRect().bottom - innerHeight;
         if (overflow > 0 && top > 12) scrollBy(0, top - 12);
       }
-      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
       function transition(update) {
         if (reducedMotion.matches || document.hidden) return update();
         if (document.startViewTransition) {
@@ -792,23 +904,95 @@
           return;
         }
         update();
-        const stage = byId("story").hidden ? byId("stats") : byId("panel");
-        stage.animate([{ opacity: .35, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }],
+        stage().animate([{ opacity: .35, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }],
           { duration: 360, easing: "ease-out" });
       }
-      function showStats(active) {
-        if (byId("story").hidden === active) return;
-        byId("story").hidden = active;
-        byId("stats").hidden = !active;
-        byId("show-story").setAttribute("aria-pressed", String(!active));
-        byId("show-stats").setAttribute("aria-pressed", String(active));
-        if (active && ready) player.pauseVideo();
-        if (!active && ready) progress(player.getCurrentTime());
-        if (active) frameStory();
+      function showView(name, afterVideo = false) {
+        if (!byId(name).hidden) return;
+        for (const button of viewButtons) {
+          const id = button.getAttribute("aria-controls");
+          byId(id).hidden = id !== name;
+          button.setAttribute("aria-pressed", String(id === name));
+        }
+        if (name === "story") {
+          if (ready) progress(player.getCurrentTime());
+          if (document.querySelector(".toolbar").getBoundingClientRect().top < 0) {
+            bringIntoView(document.querySelector(".toolbar"), "start");
+          }
+        } else {
+          if (ready && player.getPlayerState() !== YT.PlayerState.ENDED) player.pauseVideo();
+          if (name === "stats") return frameStory();
+          const challenge = byId("challenge");
+          if (!afterVideo) byId("challenge-title").focus({ preventScroll: true });
+          const { top, bottom } = challenge.getBoundingClientRect();
+          if ((top < 0 || bottom > innerHeight) && (!afterVideo || (top > 0 && top < innerHeight))) {
+            bringIntoView(challenge, "center");
+          }
+        }
       }
-      byId("show-story").hidden = byId("show-stats").hidden = !story.stats?.length;
-      byId("show-story").onclick = () => { if (byId("story").hidden) transition(() => showStats(false)); };
-      byId("show-stats").onclick = () => { if (byId("stats").hidden) transition(() => showStats(true)); };
+      byId("show-stats").hidden = !story.stats?.length;
+      byId("show-challenge").hidden = !story.challenge;
+      byId("show-story").hidden = !story.stats?.length && !story.challenge;
+      for (const button of viewButtons) {
+        const id = button.getAttribute("aria-controls");
+        button.onclick = () => { if (byId(id).hidden) transition(() => showView(id)); };
+      }
+      if (story.challenge) {
+        const { title, reports, pair, hint, clue } = story.challenge;
+        byId("challenge-title").textContent = title;
+        const selected = new Set();
+        const reset = byId("reset");
+        function feedback() {
+          for (const button of byId("reports").children) {
+            button.setAttribute("aria-pressed", String(selected.has(button.value)));
+          }
+          const complete = selected.size === 2;
+          const matched = complete && pair.every(channel => selected.has(channel));
+          if (complete) byId("challenge").dataset.result = matched ? "match" : "retry";
+          else delete byId("challenge").dataset.result;
+          byId("verdict").textContent = !complete ? `${selected.size} of 2 selected` : matched ? "You found it." : "Not quite.";
+          byId("clue").textContent = !complete ? "" : matched ? clue : hint;
+          reset.hidden = !selected.size;
+          reset.textContent = complete && !matched ? "Try again" : "Reset";
+        }
+        for (const { channel, text } of reports) {
+          const button = document.createElement("button");
+          button.value = channel;
+          button.setAttribute("aria-label", `${channel}: ${text}`);
+          const source = document.createElement("strong");
+          const mark = byId(`channel-${channel.trim().toLowerCase()}`);
+          if (mark) {
+            const icon = svg("svg", { "aria-hidden": true });
+            icon.append(svg("use", { href: `#${mark.id}` }));
+            source.append(icon);
+          }
+          if (mark?.id !== "channel-x") source.append(channel);
+          const check = svg("svg", { class: "icon check", "aria-hidden": true });
+          check.append(svg("use", { href: "#tick" }));
+          const body = document.createElement("span");
+          body.textContent = text;
+          button.append(source, check, body);
+          button.onclick = () => {
+            if (!selected.delete(channel)) {
+              if (selected.size === 2) selected.clear();
+              selected.add(channel);
+            }
+            feedback();
+            if (selected.size === 2) bringIntoView(byId("feedback").parentElement, "nearest");
+          };
+          byId("reports").append(button);
+        }
+        feedback();
+        reset.onclick = () => {
+          selected.clear();
+          feedback();
+          byId("reports").firstElementChild.focus();
+        };
+        byId("skip").onclick = () => {
+          byId("show-story").focus({ preventScroll: true });
+          byId("show-story").click();
+        };
+      }
       for (const [index, stat] of (story.stats || []).entries()) {
         const li = document.createElement("li");
         li.style.setProperty("--i", index);
@@ -922,6 +1106,7 @@
           const width = iconOnly ? 64 : 154;
           const edge = name ? 83 + width / 2 : 122;
           const d = `M${edge} ${y} C${edge + 26} ${y} 184 120 210 120`;
+          if (i === names.length - 1) byId("report-path").setAttribute("d", `${d} L251 115`);
           group.append(svg("path", { d, stroke: "currentColor", "stroke-width": 2, opacity: .45 }),
             svg("path", { d, pathLength: 112, stroke: "currentColor", "stroke-width": 5, class: "travel", "stroke-dasharray": "12 102" }));
           if (name) {
@@ -1038,6 +1223,14 @@
         const lead = cue == null ? duration * (chapter.visual === "stars" ? 1 : .45) : cue - chapter.start;
         art.style.setProperty("--cycle", `${duration}s`);
         art.style.setProperty("--lead", `${lead}s`);
+        const sends = chapter.visual === "flow" && chapters[index + 1]?.visual === "signal";
+        const receives = chapter.visual === "signal" && chapters[index - 1]?.visual === "flow";
+        art.classList.toggle("linked", sends || receives);
+        if (sends) {
+          const send = chapter.cues?.at(-1) ?? chapter.start + duration * .7;
+          art.style.setProperty("--send", `${send - chapter.start}s`);
+          art.style.setProperty("--flight", `${end(index) - send}s`);
+        }
         graphic(chapter);
       }
 
@@ -1098,7 +1291,7 @@
       }
 
       function play(start) {
-        showStats(false);
+        showView("story");
         if (start !== undefined || !ready) {
           const target = start ?? pending;
           if (target === chapters[current].start && chapters[current].reveal) showAnswer(false);
@@ -1164,18 +1357,23 @@
               poster.hidden = true;
               watch.querySelector("span").textContent = "Play with data";
               if (pending) player.seekTo(pending, true);
-              if (byId("stats").hidden) player.playVideo();
+              if (!byId("story").hidden) player.playVideo();
             },
             onStateChange: ({ data }) => {
               if (!ready) return;
               clearInterval(timer);
               const playing = data === YT.PlayerState.PLAYING;
               const ended = data === YT.PlayerState.ENDED;
-              if (playing) showStats(false);
+              if (playing) showView("story");
               watch.querySelector("span").textContent = playing ? "Pause" : ended ? "Replay" : "Resume";
               watch.querySelector("use").setAttribute("href", playing ? "#pause" : "#play");
               timer = playing ? setInterval(() => progress(player.getCurrentTime()), 100) : null;
               progress(ended ? video.length : player.getCurrentTime());
+              if (ended && story.challenge && !byId("story").hidden) {
+                transition(() => {
+                  if (player.getPlayerState() === YT.PlayerState.ENDED) showView("challenge", true);
+                });
+              }
             },
             onError: fallback
           }

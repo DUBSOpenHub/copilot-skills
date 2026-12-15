@@ -60,7 +60,7 @@ function makeStory(input) {
   const { series = "Behind the Short", title, highlight, asOf, badge, speaker, engagement, setting, mascot } = input;
   return {
     series, title, highlight, asOf, badge, mascot, video: { youtubeId, length: input.video.length },
-    speaker, engagement, setting,
+    speaker, engagement, setting, challenge: input.challenge,
     chapters: input.chapters.map(chapter => {
       const { start, name, fact, visual, inputs, cues, reveal } = chapter;
       const ids = citations(chapter);

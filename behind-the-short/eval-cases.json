@@ -24,6 +24,10 @@
     "expected": ["Give each distinct beat its own chapter with room to read the answer.", "Preserve fractional times, the reveal, flow labels, timed highlights and stat notes and icons.", "Reject cues outside their chapter or out of order.", "Keep the estimate separate from measured counts. Never substitute blocks for a count.", "Blend adjacent graphics without obscuring the player. Switch immediately with reduced motion."]
   },
   {
+    "id": "challenge", "kind": "positive", "input": "Offer a sample triage exercise after the Short. Let the viewer match two of three fictional reports.",
+    "expected": ["Keep the challenge separate from timed chapters and real evidence.", "Label reports as fictional. Show a hint for a mismatch and explain a match.", "Reject duplicate channels or an unknown pair.", "Keep replay, seeking and skipping available."]
+  },
+  {
     "id": "live-stars", "kind": "positive", "input": "Use a public repository's current stars in a chapter and in Stats. Show the date in both places.",
     "expected": ["Use one verified count and date for both views.", "Update both on a successful GitHub check even if the count is unchanged. Keep the previous pair on failure.", "Reject invalid dates, counts, non-repository URLs and ambiguous star sources."]
   },
