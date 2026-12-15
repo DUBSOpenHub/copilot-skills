@@ -2,9 +2,9 @@
 description: Turn any YouTube Short into a data-driven story. Make once, use anywhere.
 metadata:
     github-path: skills/behind-the-short
-    github-ref: bd84956c77bcdb3450eb65859bd11bc1e9616a0b
+    github-ref: 656cb57dc31cf9123b0efbb7dd9a1f7911d064de
     github-repo: https://github.com/github/behind-the-short-starter
-    github-tree-sha: 6663765193e89c8e761e38b60598c2bbda1c0fcc
+    github-tree-sha: 4e91ac92f9b0754dd269955101129233b49110c4
 name: behind-the-short
 ---
 # Behind the Short
@@ -14,9 +14,9 @@ show the evidence in motion and let the viewer explore it. Start with
 the [GitHub example](https://supreme-chainsaw-y9gqjog.pages.github.io/)'s
 design, not its facts. Use the starter's GitHub lockup, Mona Sans, colors,
 light and dark themes, chapter controls and graphics on every first draft.
-For example screenshots, use only the [original full-design images](https://github.com/github/behind-the-short/tree/main/docs/images),
-with `overview-dark.png` first. Label them as examples, not as the creator's
-new story. Never substitute screenshots of the simplified starter.
+Use only the [approved example screenshots](https://github.com/github/behind-the-short-starter/tree/main/docs/images),
+with `overview-dark.png` first. Label them as design examples, not evidence
+for the creator's story. Never substitute screenshots of the simplified starter.
 
 The Platforms, Top 5 Shorts and Campaign tabs are for the internal Log4j
 demo only. Do not ask for platform comparisons or campaign metrics. Include
@@ -224,8 +224,9 @@ unless the creator requests a design change.
 
 By default, deliver the local take. Keep `index.html`, `story.js` and
 `assets/` together. Exclude briefs, other takes and source recordings.
-Never list creator stories, titles, frames or direct links in the skill
-repository, examples, issues or pull requests.
+Never list creator stories, titles, standalone frames or direct links in the
+skill repository, examples, issues or pull requests. Only the approved
+screenshots in `docs/images/` belong in the README tour.
 
 For an **internal, unlisted link**, use a separate approved private host.
 Confirm the audience and access settings. An unlisted path alone does not
