@@ -28,14 +28,14 @@ function makeStory(input) {
   if (!input.video.length) throw new Error("How long is the Short in seconds?");
   if (!input.title || !input.chapters?.length) throw new Error("What happens in the Short? Provide a headline and at least one beat at 0 seconds.");
   if (!Array.isArray(input.sources)) throw new Error("List sources or use [] for none.");
-  const sources = input.sources.map(({ id, label, url, verified, note }) => {
+  const sources = input.sources.map(({ id, label, url, verified, note, liveStars }) => {
     if (verified !== true) throw new Error(`Verify source "${id}" or omit it and any unsupported claims.`);
     const link = new URL(url);
     if (link.protocol !== "https:" || link.username || link.password ||
         [...link.searchParams.keys()].some(key => /^(token|access_token|sig|signature|x-amz-signature|x-goog-signature)$/i.test(key))) {
       throw new Error("Use shareable HTTPS source URLs without credentials or signatures.");
     }
-    return { id, label, url: link.href, note };
+    return { id, label, url: link.href, note, liveStars };
   });
   if (new Set(sources.map(source => source.url)).size !== sources.length) {
     throw new Error("Combine duplicate source links and cite the same ID.");
@@ -48,15 +48,32 @@ function makeStory(input) {
     }
     return [...new Set(ids)];
   }
+  function starSnapshot(ids) {
+    const repo = sources.find(s => s.liveStars && ids.includes(s.id));
+    if (!repo) return;
+    const { count, asOf } = repo.liveStars;
+    const day = new Date(`${asOf}T00:00:00Z`);
+    if (!Number.isSafeInteger(count) || !Number.isFinite(day.getTime())) return;
+    const date = day.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    return { value: count.toLocaleString("en-US"), date: `As of ${date}` };
+  }
   const { series = "Behind the Short", title, highlight, asOf, badge, speaker, engagement, setting, mascot } = input;
   return {
     series, title, highlight, asOf, badge, mascot, video: { youtubeId, length: input.video.length },
     speaker, engagement, setting,
     chapters: input.chapters.map(chapter => {
-      const { start, name, value, fact, text, visual } = chapter;
-      return { start, name, value, fact, text, visual, sources: citations(chapter) };
+      const { start, name, fact, visual, inputs, cues, reveal } = chapter;
+      const ids = citations(chapter);
+      const stars = visual === "stars" ? starSnapshot(ids) : null;
+      return { start, name, value: stars?.value ?? chapter.value, fact, text: stars?.date ?? chapter.text,
+        visual, inputs, cues, reveal, sources: ids };
     }),
-    stats: (input.stats ?? []).map(stat => ({ value: stat.value, label: stat.label, sources: citations(stat) })),
+    stats: (input.stats ?? []).map(stat => {
+      const ids = citations(stat);
+      const stars = stat.icon === "star" ? starSnapshot(ids) : null;
+      return { value: stars?.value ?? stat.value, label: stat.label, note: stars?.date ?? stat.note,
+        icon: stat.icon, sources: ids };
+    }),
     sources
   };
 }

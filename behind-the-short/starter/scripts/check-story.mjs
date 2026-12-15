@@ -46,8 +46,10 @@ if (!(Number.isFinite(video.length) && video.length > 0)) {
 }
 
 if (story.speaker != null && !isText(story.speaker.name)) fail(`"speaker.name" must be filled in when a speaker is included.`);
+if (story.mascot !== undefined && story.mascot !== "lobster") fail(`Unknown mascot. Use "lobster" or omit it.`);
 
 const sourceIds = new Set();
+const starSources = new Set();
 for (const [i, source] of (story.sources || []).entries()) {
   const where = `sources[${i}]`;
   if (!isText(source.id)) fail(`${where} needs an "id".`);
@@ -55,16 +57,32 @@ for (const [i, source] of (story.sources || []).entries()) {
   else sourceIds.add(source.id);
   if (!isText(source.label)) fail(`${where} needs a "label".`);
   if (!isHttps(source.url)) fail(`${where} "url" must start with https://.`);
+  if (source.liveStars !== undefined) {
+    if (!/^https:\/\/github\.com\/[a-z\d-]+\/[\w.-]+\/?$/i.test(source.url)) {
+      fail(`${where} needs a public GitHub repository URL for live stars.`);
+    }
+    const { count, asOf } = source.liveStars ?? {};
+    const day = new Date(`${asOf}T00:00:00Z`);
+    if (!Number.isSafeInteger(count) || count < 0 || !Number.isFinite(day.getTime()) || day.toISOString().slice(0, 10) !== asOf) {
+      fail(`${where} needs a whole nonnegative star count and a valid YYYY-MM-DD snapshot date.`);
+    }
+    starSources.add(source.id);
+  }
 }
 
-function checkCitations(ids, where) {
+function checkCitations(ids, where, stars) {
   if (!Array.isArray(ids)) return fail(`${where} "sources" must be an array of source ids.`);
   for (const id of ids) {
     if (!sourceIds.has(id)) fail(`${where} cites "${id}", but no source has that id.`);
   }
+
+  if (stars && ids.filter(id => starSources.has(id)).length > 1) {
+    fail(`${where} can use only one live star source.`);
+  }
 }
 
 const chapters = story.chapters;
+const visuals = ["stars", "estimate", "question", "shield", "flow", "signal", "balance"];
 if (!Array.isArray(chapters) || chapters.length === 0) {
   fail(`"chapters" must list at least one chapter.`);
 } else {
@@ -77,16 +95,47 @@ if (!Array.isArray(chapters) || chapters.length === 0) {
     if (!isText(chapter.name)) fail(`${where} needs a "name".`);
     if (!isText(chapter.fact)) fail(`${where} needs a "fact".`);
     if (!isText(chapter.text)) fail(`${where} needs "text".`);
-    if (chapter.visual !== undefined && !["question", "shield", "flow", "signal", "balance"].includes(chapter.visual)) {
+    if (chapter.visual !== undefined && !visuals.includes(chapter.visual)) {
       fail(`${where} has an unknown visual.`);
     }
-    checkCitations(chapter.sources ?? [], where);
+    if (chapter.visual === "stars" && (!isText(chapter.value) ||
+        !/^[~≈]?(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(chapter.value) ||
+        !Number.isSafeInteger(Number(chapter.value.replace(/[~≈,]/g, ""))))) {
+      fail(`${where} needs a whole star count, not an abbreviation or range.`);
+    }
+    if (chapter.inputs !== undefined && (chapter.visual !== "flow" ||
+        !Array.isArray(chapter.inputs) || chapter.inputs.length < 2 || chapter.inputs.length > 4 ||
+        !chapter.inputs.every(label => isText(label) && label.length <= 12))) {
+      fail(`${where} needs a flow visual and two to four short input labels (up to 12 characters).`);
+    }
+    const end = chapters[i + 1]?.start ?? video.length;
+    if (chapter.cues !== undefined) {
+      const count = chapter.visual === "flow" ? chapter.inputs?.length
+        : ["shield", "signal"].includes(chapter.visual) ? 1 : 0;
+      if (!count || !Array.isArray(chapter.cues) || chapter.cues.length !== count ||
+          !chapter.cues.every((t, j, times) => Number.isFinite(t) && t >= chapter.start && t < end &&
+            (j === 0 || t >= times[j - 1]))) {
+        fail(`${where} needs ordered cues inside the chapter: one per flow input, or one for a shield or signal.`);
+      }
+    }
+    if (chapter.reveal !== undefined) {
+      const { at, prompt, fact, text } = chapter.reveal ?? {};
+      if (!Number.isFinite(at) || at <= chapter.start || at >= end) {
+        fail(`${where} needs a reveal time inside its chapter.`);
+      }
+      if (![prompt, fact, text].every(isText)) fail(`${where} needs a reveal prompt, fact and text.`);
+    }
+    checkCitations(chapter.sources ?? [], where, chapter.visual === "stars");
   });
 }
 
 for (const [i, stat] of (story.stats || []).entries()) {
   if (!isText(stat.value) || !isText(stat.label)) fail(`stats[${i}] needs both "value" and "label".`);
-  checkCitations(stat.sources ?? [], `stats[${i}]`);
+  if (stat.note !== undefined && !isText(stat.note)) fail(`stats[${i}] needs a text note if supplied.`);
+  if (stat.icon !== undefined && !["star", "fork", "commit", "heart"].includes(stat.icon)) {
+    fail(`stats[${i}] has an unknown icon.`);
+  }
+  checkCitations(stat.sources ?? [], `stats[${i}]`, stat.icon === "star");
 }
 
 if (errors.length) {

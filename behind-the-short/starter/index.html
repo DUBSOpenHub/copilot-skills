@@ -23,165 +23,386 @@
   <style>
     :root {
       color-scheme: light;
-      --ink: #101411; --paper: #f2f5f3;
-      --bg: var(--paper); --surface: #fff; --soft: #e4ebe6;
-      --border: #d1dbd3; --strong: #78847b;
-      --text: var(--ink); --muted: #515c54;
-      --accent: #076f25; --green: #0fbf3e; --accent-bright: #5fed83; --link: #0040a7;
+      --ink: #0d1117;
+      --bg: #fff; --surface: #f6f8fa; --soft: #eaeef2;
+      --border: #d1d9e0; --text: #151b23; --muted: #59636e;
+      --accent: #116329; --green: #3fb950; --link: #0969da; --blue: #0550ae;
+      --amber: #864d00; --purple: #6639ba; --cyan: #0e636d; --red: #b62324;
       --mono: "Mona Sans Mono", Consolas, "Courier New", monospace;
     }
     html[data-theme="dark"] {
       color-scheme: dark;
-      --bg: var(--ink); --surface: #181d19; --soft: #232925;
-      --border: #364139; --strong: #909692;
-      --text: var(--paper); --muted: #b6bfb8;
-      --accent: #5fed83; --link: #5fb9ff;
+      --bg: var(--ink); --surface: #151b23; --soft: #212830;
+      --border: #30363d; --text: #f0f6fc; --muted: #9da7b3;
+      --accent: #56d364; --link: #58a6ff; --blue: #79c0ff;
+      --amber: #e3b341; --purple: #bc8cff; --cyan: #56d4dd; --red: #ff7b72;
     }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
     body {
-      margin: auto; width: min(90%, 1176px); padding-bottom: 20px;
+      margin: auto; width: min(92%, 1240px); padding-bottom: 18px;
       background: var(--bg); color: var(--text);
       font: 16px/1.45 "Mona Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
       font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
     }
     a { color: var(--link); text-underline-offset: 3px; }
     button { cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; color: inherit; border: 0; background: none; padding: 10px 12px; }
-    button:hover, a:hover { color: var(--accent); }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    button:hover, a:hover { color: var(--link); }
+    :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
     svg.icon { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.125em; }
 
-    .mast { display: flex; align-items: center; gap: 16px; min-height: 68px; border-bottom: 1px solid var(--border); }
-    .brand { display: flex; align-items: center; gap: 24px; font-size: 18px; font-weight: 500; margin-right: auto; }
-    .brand img { width: 114px; display: block; }
+    .mast { display: flex; align-items: center; gap: 12px; min-height: 68px; border-bottom: 1px solid var(--border); }
+    .brand { display: flex; align-items: center; gap: 18px; font-size: 18px; font-weight: 550; letter-spacing: -.03em; margin-right: auto; }
+    .brand a { display: grid; align-items: center; min-height: 48px; }
+    .brand img { width: 106px; display: block; }
     html:not([data-theme="dark"]) .brand .white, html[data-theme="dark"] .brand .black { display: none; }
-    .brand span { padding-left: 24px; border-left: 1px solid var(--border); }
+    .brand span { padding-left: 18px; border-left: 1px solid var(--border); }
     .date { color: var(--muted); font-size: 14px; }
-    .sources-btn { background: var(--soft); border: 1px solid var(--border); border-radius: 10px; white-space: nowrap; }
+    .sources-btn { display: flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 550; white-space: nowrap; }
+    .sources-btn svg { font-size: 18px; color: var(--muted); }
+    .sources-btn::after { content: attr(data-count); font: 550 12px var(--mono); padding: 2px 6px; border-radius: 6px; background: var(--soft); }
+    #theme { width: 48px; height: 48px; color: var(--muted); font-size: 19px; }
+    .sources-btn, #theme { border-radius: 10px; }
+    .sources-btn:hover, #theme:hover { background: var(--soft); color: var(--text); }
 
     main {
       display: grid;
-      grid-template-columns: clamp(266px, 56.25svh - 121px, min(34vw, 404px)) minmax(0, 1fr);
-      grid-template-rows: auto 1fr auto;
-      gap: clamp(16px, 2.2svh, 28px) clamp(36px, 5.4vw, 72px);
-      margin-top: clamp(24px, 3.6svh, 48px);
+      grid-template-columns: clamp(280px, 56.25svh - 141px, min(33vw, 418px)) minmax(0, 1fr);
+      grid-template-areas: "video intro" "video tools" "video rail" "video stage" "video more";
+      grid-template-rows: auto auto auto 1fr auto;
+      column-gap: clamp(28px, 4.5vw, 68px);
+      margin-top: clamp(20px, 3.5svh, 44px);
     }
-    .badge { display: flex; gap: 8px; align-items: center; margin: 0 0 14px; color: var(--accent); font-size: 15px; font-weight: 550; }
-    .badge svg { flex: none; }
-    h1 { margin: 0; font-size: clamp(36px, min(3.6vw, 6.6svh), 50px); line-height: 1.12; font-weight: 550; text-wrap: balance; }
+    .intro { grid-area: intro; padding: 6px 0 clamp(18px, 3.2svh, 36px); }
+    .badge { display: flex; gap: 10px; align-items: center; margin: 0 0 14px; color: var(--muted); font: 550 12px/1.4 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+    .badge::before { content: ""; width: 22px; height: 2px; background: var(--accent); }
+    h1 { margin: 0; font-size: clamp(32px, min(3.77vw, 6.3svh), 54px); line-height: 1.08; letter-spacing: -.032em; font-weight: 610; text-wrap: balance; }
     h1 span { color: var(--accent); }
-    html[data-theme="dark"] h1 span { color: var(--green); }
-    .intro.has-mascot { display: grid; grid-template-columns: minmax(0, 1fr) clamp(36px, 8vw, 82px); column-gap: 12px; }
-    .intro.has-mascot .badge { grid-column: 1 / -1; }
-    #lobster { align-self: center; width: 100%; color: #cf222e; }
-    [data-theme="dark"] #lobster { color: #ff7b72; }
+    .intro.has-mascot { display: grid; grid-template-columns: minmax(0, 1fr) clamp(80px, 9vw, 126px); column-gap: 14px; }
+    #lobster { grid-area: 1 / 2 / 3 / 3; align-self: center; width: 100%; transform: rotate(10deg); filter: drop-shadow(0 9px 18px #ed392026); }
 
-    figure { grid-area: 1 / 1 / -1 / 2; margin: 0; }
-    .screen { position: relative; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 18px 48px #0003; }
+    figure { grid-area: video; align-self: start; margin: 0; }
+    .data { display: contents; }
+    .screen { grid-area: player; align-self: start; width: 100%; position: relative; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: #080a0d; box-shadow: 0 16px 40px #0002; }
     .screen iframe, .screen > a, .screen img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .screen img { object-fit: cover; opacity: .85; }
-    .screen > a span { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: inline-flex; gap: 8px; align-items: center; padding: 10px 18px; border-radius: 999px; background: var(--accent-bright); color: var(--ink); font-weight: 700; text-decoration: none; white-space: nowrap; }
-    figcaption { padding-top: 8px; color: var(--muted); font-size: 14px; }
-    figcaption strong { color: var(--text); }
+    .screen img { object-fit: cover; }
+    .screen > a { display: grid; place-items: center; color: white; text-decoration: none; background: #161b22; }
+    .screen > a:focus-visible { outline-offset: -4px; }
+    .screen > a span { position: relative; display: flex; align-items: center; gap: 8px; padding: 16px; border: 1px solid #ffffff6b; border-radius: 50px; background: #0d1117ab; backdrop-filter: blur(10px); }
+    .screen > a[role="button"] span { padding: 20px; background: #ffffffed; color: var(--ink); font-size: 30px; box-shadow: 0 5px 32px #0004; }
+    .screen > a[role="button"]:hover span { background: var(--green); }
+    figcaption { grid-area: byline; padding-top: 14px; color: var(--muted); font-size: 14px; }
+    figcaption strong { color: var(--text); display: block; font-weight: 590; font-size: 15px; text-wrap: balance; }
     figcaption a { text-decoration: none; color: inherit; font-weight: 600; }
-    .meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; }
-    details.setting { margin-top: 10px; }
-    details.setting summary { cursor: pointer; color: var(--text); }
+    .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; align-items: center; }
+    .meta a { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; font-size: 14px; color: var(--link); }
+    .meta a:hover { text-decoration: underline; }
+    #engagement:empty { display: none; }
+    figcaption:has(#engagement:empty) { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; column-gap: 8px; }
+    figcaption strong, figcaption details { flex-basis: 100%; }
+    details.setting { border-top: 1px solid var(--border); }
+    details.setting summary { cursor: pointer; color: var(--text); padding-block: 14px; min-height: 48px; font-weight: 550; }
+    details.setting summary:hover { color: var(--accent); }
+    details.setting summary::marker { color: var(--accent); }
+    details.setting p { font-size: 16px; margin: 4px 0 6px; }
 
-    .data { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 0 clamp(12px, 2vw, 24px) 16px; }
-    .toolbar { display: flex; align-items: center; justify-content: end; gap: 0 18px; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
+    .toolbar { grid-area: tools; display: flex; align-items: center; justify-content: end; gap: 0 4px; flex-wrap: wrap; }
     .toolbar:not(:has(button:not([hidden]))) { display: none; }
     .toolbar button { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-    .toolbar [aria-pressed] { padding: 0; min-height: 60px; color: var(--muted); border-bottom: 3px solid transparent; }
-    .toolbar [aria-pressed="true"], .toolbar [aria-pressed]:hover { color: var(--accent); border-color: currentColor; }
-    #watch { background: var(--green); color: var(--ink); padding: 10px 16px; margin: 10px auto 10px 0; border-radius: 10px; min-height: 44px; }
-    #watch:hover { background: var(--accent-bright); }
+    .toolbar [aria-pressed] { min-height: 48px; color: var(--muted); border-radius: 10px; padding: 10px 14px; }
+    .toolbar [aria-pressed="true"] { color: var(--text); background: var(--soft); }
+    .toolbar [aria-pressed="true"] svg { color: var(--accent); }
+    .toolbar [aria-pressed]:hover { color: var(--text); }
+    .toolbar svg { font-size: 18px; }
+    #watch { background: var(--green); color: var(--ink); padding: 10px 18px; margin-right: auto; border-radius: 10px; min-height: 48px; font-weight: 700; justify-content: center; }
+    #watch:hover { background: #56d364; }
     #watch time { padding-left: 10px; border-left: 1px solid currentColor; font: 500 13px var(--mono); }
-    #story { display: flex; flex-direction: column; flex: 1; }
-    .chapters { list-style: none; margin: 8px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(104px, 100%), 1fr)); gap: 8px; }
-    .chapters button { width: 100%; height: 100%; padding: 12px 2px; color: var(--muted); position: relative; box-shadow: inset 0 -3px var(--border); }
-    .chapters time { font: 500 14px var(--mono); margin-right: 7px; }
-    .chapters button[aria-current="true"], .chapters button:hover { color: var(--tone, var(--accent)); box-shadow: inset 0 -3px currentColor; }
-    .chapters .bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--tone, var(--accent)); }
+    .chapters { grid-area: rail; list-style: none; margin: 16px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(80px, 100%), 1fr)); gap: 10px; }
+    .chapters button { display: flex; flex-direction: column; gap: 4px; text-align: left; width: 100%; height: 100%; padding: 8px 0 13px; color: var(--muted); position: relative; box-shadow: inset 0 -3px var(--border); }
+    .chapters time { font: 500 12px/1.3 var(--mono); }
+    .chapters b { font-weight: 600; line-height: 1.3; }
+    .chapters button:hover { color: var(--text); }
+    .chapters button[aria-current="true"] { color: var(--tone); }
+    .chapters button[aria-current="true"]::before { content: ""; position: absolute; bottom: 0; inset-inline: 0; height: 3px; background: color-mix(in srgb, var(--tone) 45%, transparent); }
+    .bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: currentColor; transform-origin: left; transform: scaleX(0); }
+    .chapters button[aria-current="false"] .bar { background: var(--muted); opacity: .55; }
+    .chapters button[aria-current="true"] time::after { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin: 0 0 2px 8px; }
 
-    .panel { display: flex; align-items: center; flex: 1; gap: clamp(16px, 2.2vw, 32px); min-height: 250px; padding: 24px 0; }
-    #graphic { flex: 0 0 25%; color: var(--tone, var(--accent)); }
-    [data-visual="question"] { --tone: #0969da; }
-    [data-visual="shield"] { --tone: #8250df; }
-    [data-visual="flow"] { --tone: #096b65; }
-    [data-visual="signal"] { --tone: #1a7f37; }
-    [data-visual="balance"] { --tone: #9a6700; }
-    [data-theme="dark"] [data-visual="question"] { --tone: #58a6ff; }
-    [data-theme="dark"] [data-visual="shield"] { --tone: #bc8cff; }
-    [data-theme="dark"] [data-visual="flow"] { --tone: #39c5cf; }
-    [data-theme="dark"] [data-visual="signal"] { --tone: #56d364; }
-    [data-theme="dark"] [data-visual="balance"] { --tone: #e3b341; }
-    #graphic svg { display: block; width: 100%; }
-    #chapter-visual { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    #story, .stats { grid-area: stage; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; }
+    #story { display: flex; }
+    .panel { display: flex; align-items: center; width: 100%; min-height: 290px; gap: clamp(12px, 1.5vw, 24px); padding: 24px clamp(20px, 2.3vw, 36px) 24px 12px; border-radius: inherit; background: radial-gradient(ellipse 50% 100% at 16% 50%, color-mix(in srgb, var(--tone) 8%, transparent), transparent); }
+    [data-visual] { --tone: var(--accent); }
+    [data-visual="stars"] { --tone: var(--amber); }
+    [data-visual="estimate"] { --tone: var(--purple); }
+    [data-visual="flow"] { --tone: var(--cyan); }
+    [data-visual="question"], [data-visual="signal"] { --tone: var(--blue); }
+    [data-visual="balance"] { --tone: var(--red); }
+    #graphic { flex: none; width: 47%; position: relative; color: var(--tone); }
+    #graphic::before { content: ""; position: absolute; inset: -6% 0; background: radial-gradient(var(--tone) .85px, transparent 1px) center / 16px 16px; opacity: .22; mask-image: radial-gradient(ellipse, black 26%, transparent 74%); }
+    #graphic svg { display: block; position: relative; width: 100%; overflow: visible; }
+    #visual-stars, #visual-signal { transform-origin: 160px 120px; transform: scale(1.07); }
+    #graphic #dial { width: 70%; margin: auto; }
     #dial text { fill: currentColor; font: 600 16px var(--mono); }
-    .panel h2 { margin: 0; font-size: clamp(24px, 2.3vw, 30px); font-weight: 600; line-height: 1.2; }
-    #value { color: var(--accent); }
-    #text { margin: 8px 0 0; font-size: clamp(16px, 1.2vw, 18px); }
+    #key { font: 500 12px/1.4 var(--mono); color: var(--muted); text-align: center; margin-top: 6px; }
+    #channels text, #channels use { fill: var(--text); }
+    #channels text { font: 580 23px "Mona Sans", sans-serif; letter-spacing: .01em; }
+    .orbit, .sweep, #star { transform-origin: 160px 120px; }
+    .revealed[data-visual="stars"] { --tone: var(--blue); }
+    .revealed[data-visual="balance"] { --tone: var(--accent); }
+    .revealed #star { opacity: 0; transform: scale(.25); }
+    .revealed #star-field circle { transform: var(--target); }
+    .revealed #key { visibility: hidden; }
+    #reveal { display: inline-flex; align-items: center; min-height: 48px; gap: 10px; font-size: 15px; color: var(--tone); padding: 0 12px; background: color-mix(in srgb, var(--tone) 10%, transparent); border-radius: 10px; margin-top: 12px; justify-self: start; }
+    #reveal::after { content: "→"; font-size: 1.2em; line-height: 1; }
+    .revealed #reveal::after { content: "↩"; }
+    #reveal:hover { background: color-mix(in srgb, var(--tone) 17%, transparent); }
+    .beam { transform-origin: 160px 45px; transform: rotate(9deg); }
+    .pan { transform: rotate(-9deg); }
+    .panel:has(#reveal:not([hidden])):not(.revealed) .beam { transform: rotate(-8deg); }
+    .panel:has(#reveal:not([hidden])):not(.revealed) .pan { transform: rotate(8deg); }
+    .pulse, .ping, .beacon, #ribbons { transform-box: fill-box; transform-origin: center; }
+    @media (prefers-reduced-motion: no-preference) {
+      /* Keep the playing video and the chapter rail out of the snapshots. */
+      :root { view-transition-name: none; }
+      #panel, .stats { view-transition-name: chapter; }
+      #graphic { view-transition-name: artwork; }
+      ::view-transition { pointer-events: none; }
+      ::view-transition-group(chapter), ::view-transition-group(artwork) {
+        animation-duration: .54s;
+        animation-timing-function: cubic-bezier(.22,.74,.25,1);
+      }
+      ::view-transition-old(artwork) { animation: art-out .38s ease-in-out both; }
+      ::view-transition-new(artwork) { animation: art-in .5s .04s cubic-bezier(.22,.74,.25,1) both; }
+      ::view-transition-old(chapter) { animation: copy-out .18s ease-out both; }
+      ::view-transition-new(chapter) { animation: copy-in .34s .12s ease-out both; }
+      #graphic { --cycle: 5s; --lead: var(--cycle); --tail: calc(var(--cycle) - var(--lead)); }
+      .revealed #graphic { transition: color .5s ease; }
+      .manual :is(.beam, .pan) { transition: transform .5s ease-in-out; }
+      .orbit { animation: orbit var(--lead) ease-out both; }
+      #star-field circle { transition: transform .9s cubic-bezier(.4,0,.2,1); }
+      #star { transition: transform .65s ease, opacity .45s ease; }
+      .glint { animation: glint var(--cycle) ease-in-out both; }
+      #ribbons { animation: voice var(--cycle) ease-in-out both; }
+      .pulse { animation: pulse var(--cycle) ease-in-out both; }
+      .travel { animation: travel var(--cycle) linear both; }
+      .beacon { animation: detect var(--tail) var(--lead) ease-out both; }
+      #channels .travel { animation: transmit calc(var(--cycle) - var(--offset)) var(--offset) cubic-bezier(.2,.6,.4,1) both; }
+      #channels rect { animation: highlight calc(var(--cycle) - var(--offset)) var(--offset) ease-out both; }
+      .sweep { animation: sweep var(--lead) linear both; }
+      .ping { animation: ping calc(var(--tail) / 2) var(--lead) ease-out 2 both; }
+      .beam, .pan { animation: weigh var(--lead) ease-in-out both, decide var(--tail) var(--lead) ease-in-out forwards; }
+      .pan { --direction: -1; }
+      #arc { animation: fill-ring min(1s, var(--cycle)) ease-out; }
+      #chapter-visual > [hidden] *, .manual :is(.beam, .pan, .orbit) { animation: none; }
+      .stats:not([hidden]) li { animation: rise .35s ease both; animation-delay: calc(min(var(--i), 6) * 55ms); }
+      .stats svg { animation: draw .85s ease both; animation-delay: calc(min(var(--i), 6) * 90ms); }
+      .panel, #reveal, .more a, .toolbar button, #theme, .sources-btn { transition: background-color .2s, color .2s; }
+      .more a::after, #reveal::after { transition: transform .2s ease; }
+      .more a:hover::after { transform: translate(2px,-2px); }
+      #reveal:hover::after { transform: translateX(3px); }
+      .screen > a span { transition: background-color .2s ease; }
+      .bar { transition: transform .12s linear; }
+      .chapters button { transition: color .15s, background-color .15s; }
+      #lobster { transition: transform .38s cubic-bezier(.25,.9,.32,1.5); }
+      #lobster:hover { transform: rotate(-5deg) scale(1.06); }
+      .panel.revealed h2 { animation: rise .23s ease-out; }
+    }
+    @keyframes art-out { to { opacity: 0; transform: scale(.94); } }
+    @keyframes art-in { from { opacity: 0; transform: translateY(8px) scale(.95); } }
+    @keyframes copy-out { to { opacity: 0; transform: translateY(-4px); } }
+    @keyframes copy-in { from { opacity: 0; transform: translateY(7px); } }
+    @keyframes rise { from { transform: translateY(9px); opacity: .6; } }
+    @keyframes orbit { from { transform: rotate(-22deg); } to { transform: rotate(0); } }
+    @keyframes glint { 24%, 73% { opacity: .32; } 48% { opacity: 1; } }
+    @keyframes voice { 30% { transform: scaleY(.76); } 72% { transform: scaleY(1.14); } }
+    @keyframes pulse { 50% { transform: scale(1.07); opacity: .7; } }
+    @keyframes travel { to { stroke-dashoffset: -228; } }
+    @keyframes transmit { from { stroke-dashoffset: 12; } to { stroke-dashoffset: -100; } }
+    @keyframes highlight { 0% { stroke-opacity: .35; } 20% { stroke-opacity: 1; fill: var(--soft); } 100% { stroke-opacity: 1; } }
+    @keyframes sweep { from { transform: rotate(-315deg); } to { transform: rotate(-40deg); } }
+    @keyframes detect { 0% { opacity: .2; transform: scale(.65); } 17% { opacity: 1; transform: scale(1.08); } 36%, 100% { opacity: 1; transform: scale(1); } }
+    @keyframes ping { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
+    @keyframes weigh { 0% { transform: rotate(0); } 60%, 100% { transform: rotate(calc(-8deg * var(--direction, 1))); } }
+    @keyframes decide {
+      0% { transform: rotate(calc(-8deg * var(--direction, 1))); }
+      40% { transform: rotate(calc(12deg * var(--direction, 1))); }
+      72%, 100% { transform: rotate(calc(9deg * var(--direction, 1))); }
+    }
+    @keyframes fill-ring { from { stroke-dasharray: 0 1; } }
+    @keyframes draw { from { stroke-dasharray: 1 100; } to { stroke-dasharray: 100 100; } }
+    .copy { min-width: 0; }
+    #graphic[hidden] + .copy { padding-left: 5%; max-width: 54ch; }
+    #chapter-id { font: 550 12px/1.4 var(--mono); letter-spacing: .1em; color: var(--tone); margin: 0 0 12px; text-transform: uppercase; }
+    .panel h2 { margin: 0; font-size: clamp(25px, 2.25vw, 34px); font-weight: 610; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+    .panel[data-visual="estimate"] h2, .panel.revealed h2 { color: var(--tone); font-size: clamp(29px, 3.1vw, 46px); }
+    #value { display: block; color: var(--tone); font: 640 clamp(32px, 3.65vw, 54px)/1.05 "Mona Sans", sans-serif; letter-spacing: -.035em; margin: 0 0 6px; }
+    #text { margin: 12px 0 0; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.48; text-wrap: pretty; }
     .cite { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 16px 0 0; font-size: 13px; font-weight: 600; }
     .cite:empty { display: none; }
-    .cite a { color: var(--tone, var(--link)); text-decoration: none; }
+    #reveal:not([hidden]) + .cite { margin-top: 12px; }
+    .cite a { text-decoration: none; display: inline-flex; gap: 4px; align-items: center; }
     .cite a::after { content: " ↗"; }
     .cite a:hover, .more a:hover { text-decoration: underline; }
-    @media (prefers-reduced-motion: no-preference) {
-      .panel.enter > * { animation: rise .35s ease both; }
-      .panel.enter #chapter-visual use { animation: var(--motion, chart-in) .65s ease-out both; transform-origin: center; }
-      [data-visual="shield"] { --motion: shield-in; }
-      [data-visual="flow"] { --motion: flow-in; }
-      [data-visual="signal"] { --motion: signal-in; }
-      [data-visual="balance"] { --motion: balance-in; }
-      .stats:not([hidden]) li { animation: rise .35s ease both; animation-delay: calc(min(var(--i), 6) * 55ms); }
-    }
-    @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
-    @keyframes chart-in { from { opacity: 0; transform: scale(.85); } }
-    @keyframes shield-in { from { opacity: 0; transform: scale(1.13); } }
-    @keyframes flow-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-    @keyframes signal-in { from { opacity: 0; transform: translateY(12px); } }
-    @keyframes balance-in { from { opacity: 0; transform: rotate(-12deg); } 65% { transform: rotate(4deg); } }
+    .stats { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-content: center; gap: 24px; margin: 0; padding: 26px 32px; list-style: none; }
+    .stats li { --tone: var(--amber); position: relative; padding-left: 44px; }
+    .stats li:nth-child(4n+2) { --tone: var(--link); }
+    .stats li:nth-child(4n+3) { --tone: var(--purple); }
+    .stats li:nth-child(4n+4) { --tone: var(--red); }
+    .stats li:not(:has(svg)) { padding-left: 14px; border-left: 2px solid var(--tone); }
+    .stats svg { position: absolute; left: 0; top: 5px; font-size: 30px; color: var(--tone); }
+    .stats b { display: block; font-size: clamp(28px, 2.8vw, 42px); font-weight: 640; letter-spacing: -.035em; line-height: 1.1; margin-bottom: 4px; }
+    .stats span { font-size: 16px; font-weight: 540; text-wrap: balance; }
+    .stats small { display: block; font-size: 13px; margin-top: 2px; color: var(--muted); }
+    .stats .cite { margin: 4px 0 0; }
+    .stats .cite a:only-child::before { content: ""; position: absolute; inset: -6px; border-radius: 10px; }
+    .stats .cite a:only-child:hover::before { background: color-mix(in srgb, var(--tone) 6%, transparent); }
+    .stats .cite a:only-child:focus-visible::before { outline: 2px solid var(--tone); }
+    .more { grid-area: more; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 12px; align-self: start; margin-top: 16px; }
+    .more a { display: flex; align-items: center; gap: 12px; color: inherit; padding: 12px 16px; border: 1px solid var(--border); border-radius: 14px; font-size: 15px; font-weight: 550; text-decoration: none; }
+    .more a:hover { background: var(--surface); border-color: var(--link); }
+    .more svg { color: var(--muted); flex: none; width: 1.4em; height: 1.4em; }
+    .more a::after { content: "↗"; margin-left: auto; color: var(--link); }
+    .more small { display: block; color: var(--muted); font: 400 14px/1.45 "Mona Sans", sans-serif; }
 
-    .stats { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); align-content: center; gap: 20px; margin: 20px 0; padding: 0; list-style: none; }
-    .stats li { border-top: 3px solid var(--accent); padding-top: 8px; }
-    .stats b { display: block; font-size: clamp(24px, 3vw, 34px); font-weight: 800; }
-    .stats span { color: var(--muted); font-size: 14px; }
-    .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 12px; }
-    .more a { display: flex; align-items: center; gap: 12px; color: inherit; padding: 8px 12px; font-size: 15px; font-weight: 600; text-decoration: none; }
-    .more svg { color: var(--accent); flex: none; width: 1.35em; height: 1.35em; }
-    .more a::after { content: "↗"; margin-left: auto; }
-    .more small { display: block; color: var(--muted); font-weight: 400; }
-
-    dialog { max-width: min(640px, 92vw); border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); padding: 24px; }
-    dialog::backdrop { background: color-mix(in srgb, var(--ink) 60%, transparent); }
-    dialog h2 { margin-top: 0; }
-    dialog ol { padding-left: 20px; }
-    dialog li { margin-bottom: 8px; }
-    dialog button { font: inherit; }
+    dialog { width: min(600px, 92vw); max-height: 86svh; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); padding: clamp(18px, 3vw, 32px); }
+    dialog::backdrop { background: #010409ab; backdrop-filter: blur(6px); }
+    dialog form { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    dialog h2 { margin: 0; font-size: 27px; letter-spacing: -.03em; }
+    dialog ol { margin-bottom: 0; padding: 0; list-style: none; counter-reset: reference; }
+    dialog li { color: var(--muted); font-size: 14px; padding: 16px 26px 16px 38px; border-top: 1px solid var(--border); position: relative; }
+    dialog li::before { counter-increment: reference; content: counter(reference, decimal-leading-zero); position: absolute; left: 0; top: 20px; font: 550 13px var(--mono); }
+    dialog a { display: block; font-weight: 560; font-size: 16px; color: var(--text); text-decoration: none; }
+    dialog a::after { content: "↗"; position: absolute; top: 16px; right: 4px; color: var(--link); }
+    dialog a::before { content: ""; position: absolute; inset: 0; }
+    dialog small { display: block; margin-top: 5px; font-size: inherit; }
+    dialog button { min-width: 48px; min-height: 48px; background: var(--soft); border-radius: 12px; font-size: 18px; }
 
     .error { margin: 40px 0; padding: 20px; border: 2px solid #cf2230; border-radius: 12px; background: var(--surface); }
     .error pre { white-space: pre-wrap; font: 14px var(--mono); }
 
-    @media (max-width: 800px) {
-      main { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
-      figure { grid-area: auto; max-width: 360px; width: 100%; margin: 0 auto; }
-      .date { display: none; }
-      h1 { font-size: clamp(28px, 6vw, 40px); }
+    @media (max-width: 1050px) {
+      main { grid-template-columns: minmax(240px, 33%) minmax(0, 1fr); column-gap: 24px; }
+      .intro.has-mascot { grid-template-columns: minmax(0, 1fr) 76px; }
+      .chapters { margin: 12px 0; gap: 5px 10px; }
+      .chapters button { padding: 5px 0 10px; }
+      .panel { min-height: 278px; }
+      .stats { gap: 16px; padding: 18px; }
+      .stats li { padding-left: 32px; }
+      .stats svg { font-size: 22px; }
     }
-    @media (max-width: 530px) {
-      .mast, .brand { gap: 10px; }
+    @media (min-width: 921px) and (max-height: 800px) {
+      .mast { min-height: 58px; }
+      main { margin-top: 18px; }
+      .intro { padding: 0 0 16px; }
+      .intro.has-mascot { grid-template-columns: minmax(0, 1fr) 96px; }
+      .chapters { margin: 8px 0 12px; }
+      .panel { padding-block: 16px; }
+      #graphic { width: min(43%, 320px); }
+      .more { margin-top: 12px; }
+    }
+    @media (min-width: 651px) and (max-width: 920px) {
+      main { grid-template-areas: "intro intro" "video tools" "video rail" "video stage" "video more"; grid-template-columns: 37% minmax(0, 1fr); }
+      h1 { font-size: clamp(32px, 4.8vw, 42px); }
+      .intro.has-mascot { grid-template-columns: minmax(0, 1fr) 96px; }
+      .chapters:has(li:nth-child(6)) { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .panel { padding: 16px 18px; }
+      #chapter-id { margin-bottom: 6px; }
+      .toolbar [aria-pressed] { padding-inline: 9px; }
+      .more { gap: 8px; }
+      .more a { padding: 10px 12px; }
+      .panel h2, .panel[data-visual="estimate"] h2, .panel.revealed h2 { font-size: clamp(21px, 2.8vw, 25px); }
+      figcaption:has(#engagement:empty) { display: block; }
+    }
+    @media (max-width: 800px) {
+      .date { display: none; }
+      .toolbar [aria-pressed] svg { display: none; }
+    }
+    @media (max-width: 920px) {
+      .cite { margin-top: 4px; }
+      #reveal:not([hidden]) + .cite { margin-top: 4px; }
+      .cite a { min-height: 48px; }
+      #watch { padding-inline: 12px; }
+    }
+    @media (max-width: 650px) {
+      body { width: calc(100% - 32px); }
+      .mast, .brand { gap: 6px; min-height: 56px; }
       .brand { font-size: 14px; }
       .brand img { width: 84px; }
       .brand span { padding-left: 10px; }
-      .sources-btn { padding: 8px; }
-      .sources-btn svg { display: none; }
-      .toolbar { justify-content: center; }
-      #watch { width: 100%; justify-content: center; margin-bottom: 0; }
-      .toolbar [aria-pressed] { min-height: 46px; }
-      .panel { flex-direction: column; align-items: center; text-align: center; min-height: 0; padding: 16px 0; }
-      #graphic { flex: none; width: min(40vw, 140px); }
-      .cite { justify-content: center; }
+      .sources-btn { padding: 0 2px; font-size: 13px; gap: 5px; }
+      .sources-btn::after { display: none; }
+      main {
+        --player-width: clamp(200px, min(56vw, 26svh), 268px);
+        grid-template-columns: var(--player-width) minmax(0, 1fr);
+        grid-template-areas: "intro intro" "tools tools" "player rail" "stage stage" "byline byline" "more more";
+        grid-template-rows: auto; column-gap: 14px; margin-top: 14px;
+      }
+      figure { display: contents; }
+      .intro { padding: 2px 0 12px; }
+      .intro.has-mascot { grid-template-columns: minmax(0, 1fr) clamp(50px, 15vw, 78px); gap: 0 8px; }
+      .badge { font-size: 10px; margin-bottom: 7px; }
+      h1 { font-size: clamp(23px, 6.25vw, 34px); line-height: 1.12; }
+      .toolbar { margin-bottom: 12px; }
+      .toolbar [aria-pressed], #watch { padding: 8px 10px; gap: 5px; font-size: 13px; }
+      #watch time { font-size: 12px; padding-left: 7px; }
+      .screen { border-radius: 14px; }
+      .screen > a[role="button"] span { padding: 14px; font-size: 22px; }
+      .chapters { grid-template-columns: minmax(0,1fr); grid-auto-rows: minmax(48px,1fr); margin: 0; gap: 2px; overflow-y: auto; max-height: calc(var(--player-width) * 16 / 9); }
+      .chapters button { justify-content: center; padding: 4px 8px; border-radius: 6px 6px 0 0; box-shadow: inset 0 -2px var(--border); }
+      .chapters button:focus-visible { outline-offset: -3px; }
+      .chapters button[aria-current="true"] { background: color-mix(in srgb, var(--tone) 8%, transparent); }
+      .chapters time { font-size: 11px; }
+      .chapters b { font-size: 14px; }
+      #story, .stats { margin-top: 14px; border-radius: 16px; }
+      .panel { min-height: 210px; padding: 16px 14px; gap: 12px; }
+      #graphic { width: 40%; }
+      .panel[data-visual="flow"] #graphic { width: 50%; }
+      #chapter-id { font-size: 10px; margin-bottom: 6px; }
+      .panel h2, .panel[data-visual="estimate"] h2, .panel.revealed h2 { font-size: clamp(20px, 4.7vw, 25px); }
+      #value { font-size: clamp(26px, 6vw, 34px); }
+      #text { line-height: 1.4; margin-top: 10px; }
+      .stats li { padding-left: 0; }
+      .stats svg { position: static; margin-bottom: 6px; }
+      .stats span { font-size: 15px; }
+      .more { margin-top: 6px; gap: 8px; }
+      .more a { min-height: 54px; padding: 10px 12px; }
+    }
+    @media (max-width: 480px), (min-width: 651px) and (max-width: 920px) {
+      .panel { display: grid; grid-template-columns: 43% minmax(0, 1fr); gap: 0 10px; align-content: center; padding-bottom: 8px; min-height: 300px; }
+      #graphic { grid-area: 1 / 1 / 3; width: 100%; }
+      .copy { display: contents; }
+      #chapter-id { align-self: end; }
+      .panel h2 { align-self: start; }
+      .copy > :is(#text, #reveal, .cite), #graphic[hidden] + .copy > * { grid-column: 1 / -1; }
+      #key { font-size: 10px; }
+      .panel[data-visual="flow"] { grid-template-columns: 54% minmax(0, 1fr); }
+      .panel[data-visual="flow"] #graphic { width: 100%; }
+      #channels text { font-size: 24px; }
+    }
+    @media (max-width: 480px) {
+      .panel { padding-top: 10px; }
+      .panel:has(#reveal:not([hidden])) { align-content: start; }
+      #reveal { margin-top: 8px; }
+      #text { margin-top: 6px; }
+    }
+    @media (max-width: 365px) {
+      body { width: calc(100% - 24px); }
+      #watch time, .sources-btn svg { display: none; }
+      .brand span { padding-left: 6px; font-size: 12px; }
+      .brand img { width: 70px; }
+      main { column-gap: 8px; }
+      .chapters button { padding-inline: 4px; }
+      .chapters b { font-size: 12px; }
+      .panel { padding-inline: 10px; }
+      .panel h2, .panel[data-visual="estimate"] h2, .panel.revealed h2 { font-size: 18px; }
+      #value { font-size: 24px; }
+      .stats { padding: 14px; gap: 12px; }
+    }
+    @media (max-width: 305px) {
+      main { grid-template-columns: minmax(0,1fr); grid-template-areas: "intro" "tools" "rail" "player" "stage" "byline" "more"; }
+      .chapters { grid-template-columns: repeat(3,minmax(0,1fr)); margin-bottom: 12px; }
+      .panel { display: block; }
+      #graphic { width: 65%; margin: 0 auto; }
     }
   </style>
 </head>
@@ -189,11 +410,16 @@
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
     <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4v16l13-8z"/></symbol>
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
-    <symbol id="trophy" viewBox="0 0 24 24"><path d="M6 3h12v5c0 4-2 7-6 7s-6-3-6-7zM6 5H2c0 5 2 7 5 7m11-7h4c0 5-2 7-5 7m-5 3v4m-4 2h8m-6-2h4"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
     <symbol id="columns" viewBox="0 0 24 24"><path d="M5 20V9m7 11V4m7 16v-6" stroke-width="3"/></symbol>
     <symbol id="wave" viewBox="0 0 24 24"><path d="M2 11v2m4-6v10m4-14v18m4-12v6m4-10v14m4-9v4"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></symbol>
+    <symbol id="stat-star" viewBox="0 0 24 24"><path d="m12 2.5 3 6.3 7 .9-5.1 4.9 1.3 6.9L12 18l-6.2 3.5 1.3-6.9L2 9.7l7-.9Z"/></symbol>
+    <symbol id="stat-fork" viewBox="0 0 24 24"><circle cx="5.5" cy="5" r="2.5"/><circle cx="18.5" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M5.5 8v1Q5.5 12 9 12h6q3.5 0 3.5-3V8M12 12v4.5"/></symbol>
+    <symbol id="stat-commit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M2 12h5m10 0h5"/></symbol>
+    <symbol id="stat-heart" viewBox="0 0 24 24"><path d="M12 21 4 13C-2 7 6 0 12 6c6-6 14 1 8 7Z"/></symbol>
   </svg>
 
   <header class="mast">
@@ -205,32 +431,55 @@
       <span id="series"></span>
     </div>
     <span class="date" id="as-of"></span>
+    <button id="theme" aria-label="Change color theme"><svg class="icon" aria-hidden="true"><use/></svg></button>
     <button class="sources-btn" id="open-sources" aria-haspopup="dialog"><svg class="icon"><use href="#book"/></svg> Sources</button>
   </header>
 
   <main id="main">
     <div class="intro">
-      <p class="badge" id="badge"><svg class="icon"><use href="#trophy"/></svg><span></span></p>
+      <p class="badge" id="badge"><span></span></p>
       <h1 id="title"></h1>
-      <svg id="lobster" viewBox="0 0 96 96" aria-hidden="true" hidden>
-        <path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M37 34 31 24 23 21m36 13 6-10 8-3M35 44Q21 40 17 26m44 18q14-4 18-18M37 49l-14 3-5 7m43-10 13 3 5 7M38 59l-11 5-4 8m35-13 11 5 4 8"/>
-        <path fill="currentColor" d="M21 31C7 29 4 18 10 9l8 13 3-14c10 6 11 18 0 23Zm54 0C89 29 92 18 86 9l-8 13-3-14c-10 6-11 18 0 23ZM48 29c9 0 15 7 15 17 0 7-4 15-10 21l9 12c-2 7-8 10-14 10s-12-3-14-10l9-12c-6-6-10-14-10-21 0-10 6-17 15-17Z"/>
-        <path fill="none" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round" d="M41 39h.1m13.8 0h.1M40 56q8 5 16 0M43 69h10"/>
+      <svg id="lobster" viewBox="0 0 160 164" aria-hidden="true" hidden>
+        <defs>
+          <linearGradient id="shell" x2=".35" y2="1">
+            <stop stop-color="#ffab79"/><stop offset=".35" stop-color="#ff574a"/><stop offset=".74" stop-color="#ef3025"/><stop offset="1" stop-color="#b11024"/>
+          </linearGradient>
+          <g id="claw">
+            <path fill="none" stroke="#ff5648" stroke-linecap="round" stroke-width="3" d="M76 55Q74 19 48 6M77 55Q66 30 58 29"/>
+            <path fill="none" stroke="#ed3a2c" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" d="m62 83-19 1-15 14m34-4-17 5-8 16m27-10-10 8-3 14"/>
+            <path fill="url(#shell)" d="M60 69q-18 1-21-18L27 62q5 18 31 20Z"/>
+            <path fill="url(#shell)" d="M26 65C1 56 0 25 31 9c-9 17-6 26 3 34q7-11 1-24c25 16 17 47-9 46Z"/>
+            <path fill="none" stroke="#ffc1a1" stroke-width="3" stroke-linecap="round" d="M13 39q0-10 9-18m16 27q6-3 6-11"/>
+            <path fill="#ff533e" d="M81 132q-28-5-32 17 18 7 32-10Z"/>
+          </g>
+        </defs>
+        <use href="#claw"/><use href="#claw" transform="translate(160 0) scale(-1 1)"/>
+        <g fill="url(#shell)" stroke="#911328" stroke-width="1.2">
+          <path d="M80 127q-24 24 0 33 24-9 0-33Z"/>
+          <path d="M65 113q15-7 30 0l-2 19q-13 8-26 0Z"/>
+          <path d="M62 100q18-8 36 0l-2 19q-16 7-32 0Z"/>
+          <path d="M59 86q21-9 42 0l-2 19q-19 8-38 0Z"/>
+          <path d="M80 39C52 44 49 68 58 94q22-8 44 0c9-26 6-50-22-55Z"/>
+        </g>
+        <path d="M61 69q0-12 9-19" fill="none" stroke="#ffbda5" stroke-width="3" stroke-linecap="round"/>
+        <g fill="#15111d" stroke="#ffb5a5" stroke-width="2"><circle cx="62" cy="51" r="6"/><circle cx="98" cy="51" r="6"/></g>
+        <g fill="white"><circle cx="60" cy="49" r="1.6"/><circle cx="96" cy="49" r="1.6"/></g>
       </svg>
     </div>
 
     <figure>
       <div class="screen" id="screen">
         <a id="fallback" target="_blank" rel="noopener">
-          <img alt="">
-          <span><svg class="icon"><use href="#play"/></svg>Watch on YouTube</span>
+          <img alt="" fetchpriority="high">
+          <span><svg class="icon"><use href="#play"/></svg><b>Watch on YouTube</b></span>
         </a>
       </div>
       <figcaption>
-        <strong id="speaker"></strong> <span id="role"></span>
+        <strong id="speaker"></strong>
+        <span id="role"></span>
         <div class="meta">
           <span id="engagement"></span>
-          <a id="youtube-link" target="_blank" rel="noopener">YouTube <svg class="icon"><use href="#external"/></svg></a>
+          <a id="youtube-link" target="_blank" rel="noopener">Short on YouTube <svg class="icon"><use href="#external"/></svg></a>
         </div>
         <details class="setting" id="setting">
           <summary></summary>
@@ -245,8 +494,8 @@
         <button id="show-story" aria-pressed="true" aria-controls="story"><svg class="icon"><use href="#wave"/></svg>Story</button>
         <button id="show-stats" aria-pressed="false" aria-controls="stats"><svg class="icon"><use href="#columns"/></svg>Stats</button>
       </div>
+      <ol class="chapters" id="chapters" aria-label="Chapters"></ol>
       <div id="story">
-        <ol class="chapters" id="chapters" aria-label="Chapters"></ol>
         <article class="panel" id="panel" aria-live="polite" aria-atomic="true">
           <div id="graphic" aria-hidden="true" hidden>
             <svg id="dial" viewBox="0 0 120 120" fill="none">
@@ -255,20 +504,135 @@
               <circle cx="60" cy="60" r="38" stroke="currentColor" stroke-width="5" pathLength="12" stroke-dasharray=".07 .93" opacity=".7"/>
               <text x="60" y="65" text-anchor="middle"></text>
             </svg>
-            <svg id="chapter-visual" viewBox="0 0 120 120">
+            <svg id="chapter-visual" viewBox="0 0 320 240" fill="none" stroke-linejoin="round" stroke-linecap="round">
               <defs>
-                <path id="visual-question" d="M96 54a36 36 0 1 0-36 36H42l-12 10V84m17-35a13 13 0 1 1 19 11c-4 3-6 5-6 10m0 8v1"/>
-                <path id="visual-shield" d="M60 18 93 29v23c0 23-13 37-33 50-20-13-33-27-33-50V29zm-13 41 9 9 18-21"/>
-                <path id="visual-flow" d="M21 27h17v14H21zm0 26h17v14H21zm0 26h17v14H21zm17-45h15v52H38m0-26h46m-9-9 9 9-9 9m15-18h14v18H90z"/>
-                <path id="visual-signal" d="M19 93h82M25 79l21-13 12 6 17-28 20-10M87 34h8v8M40 43h10m-5-5v10M75 77h10m-5-5v10"/>
-                <path id="visual-balance" d="M60 19v76M44 97h32M24 39h72M28 42 17 70h22zm64 0L81 70h22zM17 70c2 11 20 11 22 0m42 0c2 11 20 11 22 0"/>
+                <linearGradient id="gold" x2=".36" y2="1">
+                  <stop stop-color="#fffdce"/><stop offset=".35" stop-color="#ffe182"/><stop offset=".8" stop-color="#ffb22d"/><stop offset="1" stop-color="#e98614"/>
+                </linearGradient>
+                <linearGradient id="glass" x2=".7" y2="1">
+                  <stop stop-color="currentColor" stop-opacity=".65"/><stop offset=".48" stop-color="currentColor" stop-opacity=".15"/><stop offset="1" stop-color="currentColor" stop-opacity=".38"/>
+                </linearGradient>
+                <linearGradient id="aurora">
+                  <stop stop-color="var(--link)" stop-opacity=".1"/><stop offset=".26" stop-color="var(--link)"/>
+                  <stop offset=".56" stop-color="currentColor"/><stop offset=".84" stop-color="var(--red)"/><stop offset="1" stop-color="var(--red)" stop-opacity=".1"/>
+                </linearGradient>
+                <path id="spark" d="M0-11Q1-1 10 0 1 1 0 11-1 1-10 0-1-1 0-11Z" fill="currentColor"/>
+                <path id="quote" d="M0 58Q0 18 41 0l9 16Q27 27 26 44h21v42H0Z"/>
+                <path id="question-curve" d="M108 71C112 5 213 6 213 69S158 103 158 153"/>
+                <!-- Channel marks: Simple Icons 16.41.0, CC0-1.0. -->
+                <symbol id="channel-discord" viewBox="0 0 24 24">
+                  <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
+                </symbol>
+                <symbol id="channel-x" viewBox="0 0 24 24">
+                  <path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/>
+                </symbol>
+                <symbol id="channel-github" viewBox="0 0 24 24">
+                  <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                </symbol>
+                <g id="lock">
+                  <path d="M-16-5v-9a16 16 0 0 1 32 0v9" stroke="currentColor" stroke-width="6"/>
+                  <rect x="-26" y="-7" width="52" height="38" rx="9" fill="currentColor"/>
+                  <circle r="5" cy="9" fill="var(--surface)"/><path stroke="var(--surface)" stroke-width="5" d="M0 10v8"/>
+                </g>
               </defs>
-              <use/>
+              <g id="visual-stars">
+                <g id="star-field" class="orbit" fill="currentColor"/>
+                <g id="star">
+                  <g transform="translate(160 120)">
+                    <path fill="url(#gold)" stroke="#ffd479" stroke-width="3" d="M0-54 17-18 55-14 27 13 34 51 0 32-34 51-27 13-55-14-17-18Z"/>
+                    <path fill="#fff4bd" d="M0-54 0 3-17-18Zm0 57-55-17 38-4Zm0 0 17-21 38 4Z"/>
+                    <path fill="#dd6908" fill-opacity=".6" d="M0 3 55-14 27 13ZM0 3l34 48L0 32Zm0 0-34 48 7-38Z"/>
+                    <path stroke="#fff" stroke-opacity=".6" d="M0-51V3l-33 46M0 3l52-17"/>
+                  </g>
+                </g>
+                <g class="glint">
+                  <use href="#spark" x="36" y="92"/><use href="#spark" x="259" y="32"/><use href="#spark" x="274" y="181"/>
+                </g>
+              </g>
+              <g id="visual-estimate">
+                <g id="ribbons" stroke="url(#aurora)" stroke-width="1.6"/>
+                <g transform="translate(95 58) scale(1.2)" fill="var(--surface)" stroke="currentColor" stroke-width="2">
+                  <use href="#quote"/><use href="#quote" x="60"/>
+                  <g fill="url(#glass)"><use href="#quote"/><use href="#quote" x="60"/></g>
+                </g>
+                <g class="glint"><use href="#spark" x="64" y="38"/><use href="#spark" x="257" y="194"/></g>
+              </g>
+              <g id="visual-question" stroke="currentColor">
+                <path d="M65 73q0-37 37-37h116q37 0 37 37v70q0 36-37 36h-71l-48 33 8-33q-42 0-42-36Z" fill="url(#glass)" stroke-width="2"/>
+                <g class="pulse" stroke-width="10">
+                  <path d="M136 87a25 23 0 1 1 38 19q-14 7-14 18m0 21v1"/>
+                </g>
+              </g>
+              <g id="visual-shield">
+                <g stroke="currentColor">
+                  <path id="links" stroke-opacity=".4" stroke-width="2" d="M14 57h34l38 39h18M6 121h98M22 182h35l30-32h17M306 57h-34l-38 39h-18m98 25h-98m82 61h-35l-30-32h-17"/>
+                  <use href="#links" class="travel" stroke-width="4" stroke-dasharray="9 105"/>
+                  <path id="guard" fill="var(--surface)" d="M160 21q-25 23-78 32v48q0 76 78 119 78-43 78-119V53q-53-9-78-32Z"/>
+                  <use href="#guard" class="pulse" stroke-width="2"/>
+                  <path fill="url(#glass)" stroke-width="3" d="M160 39q-29 21-64 25v37q0 68 64 103 64-35 64-103V64q-35-4-64-25Z"/>
+                  <path d="M160 50v143q54-31 54-92V73q-30-6-54-23" fill="currentColor" fill-opacity=".13" stroke="none"/>
+                </g>
+                <g transform="translate(160 114) scale(1.35)"><g class="beacon"><use href="#lock"/></g></g>
+              </g>
+              <g id="visual-flow">
+                <g id="channels"/>
+                <circle cx="256" cy="120" r="46" fill="url(#glass)" stroke="currentColor" stroke-width="2"/>
+                <g fill="var(--surface)" stroke="currentColor" stroke-width="5">
+                  <circle cx="251" cy="115" r="17"/><path d="m264 128 13 13"/>
+                </g>
+              </g>
+              <g id="visual-signal">
+                <g stroke="currentColor" stroke-opacity=".45">
+                  <circle cx="160" cy="120" r="104"/><circle cx="160" cy="120" r="78"/>
+                  <circle cx="160" cy="120" r="50"/><circle cx="160" cy="120" r="110" stroke-dasharray="1 6" stroke-width="5"/>
+                  <path d="M43 120h234M160 4v232M87 47l146 146M87 193 233 47"/>
+                </g>
+                <g class="sweep">
+                  <path fill="url(#glass)" d="M160 120V16a104 104 0 0 1 104 104Z"/>
+                  <path stroke="currentColor" stroke-width="2" d="M160 120h104"/>
+                </g>
+                <g fill="currentColor">
+                  <circle cx="95" cy="78" r="4"/><circle cx="109" cy="178" r="5"/><circle cx="208" cy="156" r="4"/>
+                  <circle cx="196" cy="65" r="4"/><circle cx="231" cy="87" r="4"/>
+                </g>
+                <g transform="translate(207 81)" stroke="var(--red)">
+                  <g class="beacon">
+                    <circle class="ping" r="22" stroke-width="2"/>
+                    <circle r="12" fill="var(--surface)" stroke-width="3"/>
+                    <circle r="4" fill="var(--red)"/>
+                  </g>
+                </g>
+              </g>
+              <g id="visual-balance">
+                <path d="M160 45v168m-47 0h94" stroke="currentColor" stroke-width="7"/>
+                <path d="m160 175-23 38h46Z" fill="currentColor"/>
+                <g class="beam">
+                  <path d="M61 45h198" stroke="currentColor" stroke-width="5"/>
+                  <g transform="translate(61 45)" color="var(--link)">
+                    <g class="pan" stroke="currentColor">
+                      <path d="M-48 114 0 0l48 114" stroke-width="1.8"/>
+                      <path d="M-51 114H51q-7 27-51 27t-51-27Z" fill="url(#glass)" stroke-width="2"/>
+                      <path d="M-15 99V83M0 99V61m15 38V74" stroke-width="8"/>
+                    </g>
+                  </g>
+                  <g transform="translate(259 45)" color="var(--accent)">
+                    <g class="pan">
+                      <path d="M-48 114 0 0l48 114" stroke="currentColor" stroke-width="1.8"/>
+                      <path d="M-51 114H51q-7 27-51 27t-51-27Z" stroke="currentColor" fill="url(#glass)" stroke-width="2"/>
+                      <use href="#lock" transform="translate(0 78) scale(.78)"/>
+                    </g>
+                  </g>
+                </g>
+                <circle cx="160" cy="45" r="10" stroke="currentColor" stroke-width="5" fill="var(--surface)"/>
+              </g>
             </svg>
+            <div id="key" hidden></div>
           </div>
-          <div>
+          <div class="copy">
+            <p id="chapter-id"></p>
             <h2><span id="value"></span> <span id="fact"></span></h2>
             <p id="text"></p>
+            <button id="reveal" hidden></button>
             <p class="cite" id="cite"></p>
           </div>
         </article>
@@ -279,9 +643,11 @@
   </main>
 
   <dialog id="sources" aria-labelledby="sources-title">
-    <h2 id="sources-title">Sources</h2>
+    <form method="dialog">
+      <h2 id="sources-title">Sources</h2>
+      <button aria-label="Close"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </form>
     <ol id="source-list"></ol>
-    <form method="dialog"><button>Close</button></form>
   </dialog>
 
   <script src="story.js"></script>
@@ -289,7 +655,10 @@
     (() => {
       const story = window.STORY;
       const byId = id => document.getElementById(id);
-      const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+      const clock = seconds => {
+        const whole = Math.round(seconds);
+        return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
+      };
 
       if (!story || !Array.isArray(story.chapters) || !story.chapters.length || !story.video?.youtubeId) {
         byId("main").innerHTML = '<div class="error"><h2>story.js is missing or incomplete</h2><pre>Run: node scripts/check-story.mjs</pre></div>';
@@ -298,6 +667,16 @@
 
       const { chapters, video } = story;
       const watchUrl = `https://www.youtube.com/shorts/${encodeURIComponent(video.youtubeId)}`;
+      const theme = byId("theme");
+      function setTheme(mode) {
+        document.documentElement.dataset.theme = mode;
+        const next = mode === "dark" ? "light" : "dark";
+        theme.querySelector("use").setAttribute("href", next === "light" ? "#sun" : "#moon");
+        theme.title = `Switch to ${next} theme`;
+        theme.setAttribute("aria-label", theme.title);
+        theme.onclick = () => setTheme(next);
+      }
+      setTheme(document.documentElement.dataset.theme);
 
       document.title = `${story.title} ${story.highlight || ""}`.trim() + ` | ${story.series}`;
       byId("series").textContent = story.series;
@@ -322,11 +701,18 @@
         title.append(span);
       }
 
-      byId("fallback").href = watchUrl;
-      byId("fallback").querySelector("img").src = `https://i.ytimg.com/vi/${encodeURIComponent(video.youtubeId)}/hqdefault.jpg`;
+      const poster = byId("fallback");
+      const image = poster.querySelector("img");
+      poster.href = watchUrl;
+      const thumbnail = `https://i.ytimg.com/vi/${encodeURIComponent(video.youtubeId)}/`;
+      image.onerror = () => {
+        image.onerror = () => { image.hidden = true; };
+        image.src = thumbnail + "hqdefault.jpg";
+      };
+      image.src = thumbnail + "maxresdefault.jpg";
       byId("youtube-link").href = watchUrl;
       byId("speaker").textContent = story.speaker?.name || "";
-      byId("role").textContent = story.speaker?.role ? `· ${story.speaker.role}` : "";
+      byId("role").textContent = story.speaker?.role ?? "";
       byId("engagement").textContent = story.engagement || "";
       if (story.setting?.summary) {
         byId("setting").querySelector("summary").textContent = story.setting.summary;
@@ -353,7 +739,11 @@
       for (const source of sources.values()) {
         const li = document.createElement("li");
         li.append(sourceLink(source));
-        if (source.note) li.append(document.createElement("br"), source.note);
+        if (source.note) {
+          const note = document.createElement("small");
+          note.textContent = source.note;
+          li.append(note);
+        }
         byId("source-list").append(li);
       }
       for (const source of (story.sources || []).slice(0, 2)) {
@@ -361,55 +751,220 @@
         const videoLink = /(^|\.)youtube\.com$|^youtu\.be$/.test(new URL(source.url).hostname);
         link.innerHTML = '<svg class="icon"><use/></svg><span><strong></strong><small></small></span>';
         link.querySelector("use").setAttribute("href", videoLink ? "#play" : "#book");
-        link.querySelector("strong").textContent = videoLink ? "Watch on YouTube" : source.label.split(": ")[0];
-        link.querySelector("small").textContent = videoLink ? source.label : new URL(source.url).hostname;
+        const [name, ...detail] = source.label.split(": ");
+        link.querySelector("strong").textContent = name;
+        link.querySelector("small").textContent = detail.join(": ") || new URL(source.url).hostname;
         byId("more").append(link);
       }
       byId("more").hidden = !sources.size;
       byId("open-sources").hidden = !sources.size;
+      byId("open-sources").dataset.count = sources.size;
       byId("open-sources").addEventListener("click", () => byId("sources").showModal());
 
-      let player, timer;
+      let player, timer, ready = false;
       const watch = byId("watch");
-      watch.querySelector("time").textContent = clock(video.length);
-      watch.querySelector("time").dateTime = `PT${video.length}S`;
+      const counter = watch.querySelector("time");
+      function remaining(time) {
+        const seconds = Math.max(0, Math.round(video.length - time));
+        const label = clock(seconds);
+        if (counter.textContent === label) return;
+        counter.textContent = label;
+        counter.dateTime = `PT${seconds}S`;
+        counter.title = time ? "Time remaining" : "Video length";
+      }
+      remaining(0);
+
+      function frameStory() {
+        if (!matchMedia("(max-width: 650px)").matches) return;
+        const top = document.querySelector(".toolbar").getBoundingClientRect().top;
+        const stage = byId("story").hidden ? byId("stats") : byId("story");
+        const overflow = stage.getBoundingClientRect().bottom - innerHeight;
+        if (overflow > 0 && top > 12) scrollBy(0, top - 12);
+      }
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+      function transition(update) {
+        if (reducedMotion.matches || document.hidden) return update();
+        if (document.startViewTransition) {
+          const change = document.startViewTransition(update);
+          change.ready.catch(error => {
+            if (error.name !== "AbortError") throw error;
+          });
+          return;
+        }
+        update();
+        const stage = byId("story").hidden ? byId("stats") : byId("panel");
+        stage.animate([{ opacity: .35, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }],
+          { duration: 360, easing: "ease-out" });
+      }
       function showStats(active) {
+        if (byId("story").hidden === active) return;
         byId("story").hidden = active;
         byId("stats").hidden = !active;
         byId("show-story").setAttribute("aria-pressed", String(!active));
         byId("show-stats").setAttribute("aria-pressed", String(active));
-        if (active) player?.pauseVideo?.();
+        if (active && ready) player.pauseVideo();
+        if (!active && ready) progress(player.getCurrentTime());
+        if (active) frameStory();
       }
       byId("show-story").hidden = byId("show-stats").hidden = !story.stats?.length;
-      byId("show-story").onclick = () => showStats(false);
-      byId("show-stats").onclick = () => showStats(true);
-      watch.onclick = () => {
-        showStats(false);
-        if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
-        else player.playVideo();
-      };
+      byId("show-story").onclick = () => { if (byId("story").hidden) transition(() => showStats(false)); };
+      byId("show-stats").onclick = () => { if (byId("stats").hidden) transition(() => showStats(true)); };
       for (const [index, stat] of (story.stats || []).entries()) {
         const li = document.createElement("li");
         li.style.setProperty("--i", index);
+        if (stat.icon && byId(`stat-${stat.icon}`)) {
+          const icon = svg("svg", { class: "icon", "aria-hidden": true });
+          icon.append(svg("use", { href: `#stat-${stat.icon}` }));
+          li.append(icon);
+        }
         const b = document.createElement("b"); b.textContent = stat.value;
         const span = document.createElement("span"); span.textContent = stat.label;
+        li.append(b, span);
+        if (stat.note) {
+          const note = document.createElement("small");
+          note.textContent = stat.note;
+          li.append(note);
+        }
         const refs = document.createElement("p"); refs.className = "cite";
         cite(refs, stat.sources);
-        li.append(b, span, refs);
+        li.append(refs);
         byId("stats").append(li);
       }
 
-      function graphic({ value, visual }) {
+      function svg(tag, attributes) {
+        const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+        return element;
+      }
+
+      function stars(value, reveal) {
+        const total = Number(value.replace(/[~≈,]/g, ""));
+        const unit = 10 ** Math.max(0, Math.ceil(Math.log10(total / 500)));
+        const count = Math.round(total / unit);
+        const field = byId("star-field");
+        const curve = byId("question-curve");
+        const length = curve.getTotalLength();
+        field.replaceChildren();
+        // A golden-angle spiral keeps the dots evenly spaced without implying a time series.
+        for (let i = 0; i < count; i++) {
+          const angle = i * Math.PI * (3 - Math.sqrt(5));
+          const r = Math.sqrt(60 ** 2 + (111 ** 2 - 60 ** 2) * i / count);
+          const cx = 160 + r * Math.cos(angle), cy = 120 + r * Math.sin(angle);
+          const dot = svg("circle", { cx, cy, r: 2.1, opacity: 1 - .5 * i / count });
+          if (reveal) {
+            const t = i / count;
+            const point = t < .88 ? curve.getPointAtLength(t / .88 * length) : { x: 158, y: 196 };
+            const radius = t < .88 ? 16 : 19 * Math.sqrt((t - .88) / .12);
+            dot.style.setProperty("--target", `translate(${point.x + radius * Math.cos(angle) - cx}px,${point.y + radius * Math.sin(angle) - cy}px)`);
+          }
+          field.append(dot);
+        }
+        byId("key").textContent = unit === 1 ? "1 dot = 1 star" : `1 dot ≈ ${unit.toLocaleString("en-US")} stars`;
+        byId("key").hidden = !count;
+      }
+
+      async function refreshStars(source) {
+        const repo = source.url.match(/^https:\/\/github\.com\/([a-z\d-]+\/[\w.-]+)\/?$/i)?.[1];
+        if (!repo) return;
+        const scenes = chapters.filter(c => c.visual === "stars" && c.sources?.includes(source.id));
+        const metrics = (story.stats || []).filter(s => s.icon === "star" && s.sources?.includes(source.id));
+        if (!scenes.length && !metrics.length) return;
+
+        // Keep the dated snapshot intact unless GitHub confirms the same public repository.
+        let data;
+        try {
+          const response = await fetch(`https://api.github.com/repos/${repo}`, {
+            credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store", signal: AbortSignal.timeout(4500)
+          });
+          if (!response.ok) return;
+          data = await response.json();
+        } catch {
+          return;
+        }
+        if (data?.private !== false || typeof data.full_name !== "string" ||
+            data.full_name.toLowerCase() !== repo.toLowerCase()) return;
+        const count = data.stargazers_count;
+        if (!Number.isSafeInteger(count) || count < 0) return;
+        const now = new Date();
+        const value = count.toLocaleString("en-US");
+        const date = now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+        const note = `Checked ${date}`;
+        for (const metric of metrics) {
+          const li = byId("stats").children[story.stats.indexOf(metric)];
+          metric.value = li.querySelector("b").textContent = value;
+          metric.note = note;
+          if (!li.querySelector("small")) li.querySelector("span").after(document.createElement("small"));
+          li.querySelector("small").textContent = note;
+        }
+        for (const chapter of scenes) {
+          const changed = chapter.value !== value;
+          chapter.value = value;
+          chapter.text = note;
+          if (chapter !== chapters[current]) continue;
+          if (changed) stars(value, chapter.reveal);
+          if (!byId("panel").classList.contains("revealed")) {
+            byId("value").textContent = value;
+            byId("text").textContent = note;
+          }
+        }
+      }
+
+      function channels({ inputs, cues, start }) {
+        const tracks = byId("channels");
+        tracks.replaceChildren();
+        const names = inputs ?? ["", "", ""];
+        names.forEach((name, i) => {
+          const y = 120 + (i - (names.length - 1) / 2) * (names.length === 4 ? 58 : 86);
+          const group = svg("g", {});
+          group.style.setProperty("--offset", `${cues ? cues[i] - start : 0}s`);
+          const mark = byId(`channel-${name.trim().toLowerCase()}`);
+          const iconOnly = mark?.id === "channel-x";
+          const width = iconOnly ? 64 : 154;
+          const edge = name ? 83 + width / 2 : 122;
+          const d = `M${edge} ${y} C${edge + 26} ${y} 184 120 210 120`;
+          group.append(svg("path", { d, stroke: "currentColor", "stroke-width": 2, opacity: .45 }),
+            svg("path", { d, pathLength: 112, stroke: "currentColor", "stroke-width": 5, class: "travel", "stroke-dasharray": "12 102" }));
+          if (name) {
+            group.append(svg("rect", { x: edge - width, y: y - 24, width, height: 48, rx: 14,
+              fill: "var(--surface)", stroke: "currentColor", "stroke-width": 2 }));
+            if (mark) group.append(svg("use", { href: `#${mark.id}`, x: iconOnly ? 70 : 23, y: y - 13, width: 26, height: 26 }));
+            tracks.append(group);
+            if (iconOnly) return;
+            const label = svg("text", { x: mark ? 58 : 83, y, dy: ".35em", "text-anchor": mark ? "start" : "middle" });
+            label.textContent = name;
+            group.append(label);
+            const available = mark ? 94 : width - 24;
+            if (label.getComputedTextLength() > available) {
+              label.setAttribute("textLength", available);
+              label.setAttribute("lengthAdjust", "spacingAndGlyphs");
+            }
+          } else {
+            group.append(svg("circle", { cx: 104, cy: y, r: 18, stroke: "currentColor", fill: "url(#glass)" }));
+            tracks.append(group);
+          }
+        });
+      }
+
+      function graphic(chapter) {
+        const { value, visual, reveal } = chapter;
         const text = String(value ?? "").trim();
-        const id = `visual-${visual}`;
-        const illustration = !!byId(id);
+        const scene = byId(`visual-${visual}`);
         const match = text.match(/^(\d+(?:\.\d+)?)(%|\/(\d+)| min(?:ute)?s?)$/i);
         const total = match && Number(match[3] ?? (match[2] === "%" ? 100 : 60));
-        const dial = !illustration && total > 0 && Number(match[1]) <= total && text.length <= 10;
-        byId("graphic").hidden = !illustration && !dial;
+        const dial = !scene && total > 0 && Number(match[1]) <= total && text.length <= 10;
+        byId("graphic").hidden = !scene && !dial;
         const drawing = byId("chapter-visual");
-        drawing.toggleAttribute("hidden", !illustration);
-        if (illustration) drawing.querySelector("use").setAttribute("href", `#${id}`);
+        drawing.toggleAttribute("hidden", !scene);
+        for (const g of drawing.querySelectorAll(":scope > g")) g.toggleAttribute("hidden", g !== scene);
+        byId("key").hidden = true;
+        if (visual === "stars") stars(text, reveal);
+        if (visual === "flow") channels(chapter);
+        if (visual === "estimate" && !byId("ribbons").childElementCount) {
+          for (let i = 0; i < 17; i++) {
+            const d = `M4 ${118-i*3} C84 ${-16+i*16} 96 ${324-i*9} 168 ${184-i*3} S238 ${12+i*13} 316 ${123+i*2}`;
+            byId("ribbons").append(svg("path", { d, class: "travel", "stroke-dasharray": "103 11", "stroke-dashoffset": i * 3 }));
+          }
+        }
         byId("dial").toggleAttribute("hidden", !dial);
         if (dial) {
           byId("arc").setAttribute("stroke-dasharray", `${Number(match[1]) / total} 1`);
@@ -425,78 +980,207 @@
         button.innerHTML = '<time></time><b></b><i class="bar"></i>';
         button.querySelector("time").textContent = clock(chapter.start);
         button.querySelector("time").dateTime = `PT${chapter.start}S`;
+        button.title = `${chapter.name} · ${chapter.start}s`;
         button.querySelector("b").textContent = chapter.name;
-        button.addEventListener("click", () => {
-          progress(chapter.start);
-          if (player?.seekTo) { player.seekTo(chapter.start, true); player.playVideo(); }
-        });
+        button.addEventListener("click", () => play(chapter.start));
         li.append(button);
         byId("chapters").append(li);
         return button;
       });
 
-      let current = -1;
+      const end = i => chapters[i + 1]?.start ?? video.length;
+      const art = byId("graphic");
+      const reveal = byId("reveal");
+      let current = -1, passedCue = false;
+      function showAnswer(active) {
+        const chapter = chapters[current];
+        const content = active ? chapter.reveal : chapter;
+        byId("panel").classList.toggle("revealed", active);
+        buttons[current].classList.toggle("revealed", active);
+        byId("value").textContent = content.value ?? "";
+        byId("value").hidden = !content.value;
+        byId("fact").textContent = content.fact;
+        byId("text").textContent = content.text;
+        reveal.hidden = !chapter.reveal;
+        reveal.textContent = active ? "Back to the question" : chapter.reveal?.prompt ?? "";
+      }
+      reveal.onclick = () => {
+        if (ready && timer) {
+          clearInterval(timer);
+          timer = null;
+          player.pauseVideo();
+        }
+        byId("panel").classList.add("manual");
+        showAnswer(!byId("panel").classList.contains("revealed"));
+      };
+
       function select(index) {
         if (index === current) return;
         current = index;
         const chapter = chapters[index];
-        buttons.forEach((b, i) => b.setAttribute("aria-current", String(i === index)));
-        byId("value").textContent = chapter.value ?? "";
-        byId("value").hidden = chapter.value == null || chapter.value === "";
-        byId("fact").textContent = chapter.fact || "";
-        byId("text").textContent = chapter.text || "";
+        buttons.forEach((b, i) => {
+          b.setAttribute("aria-current", String(i === index));
+          b.classList.remove("revealed");
+        });
+        const rail = byId("chapters");
+        if (rail.scrollHeight > rail.clientHeight) {
+          const top = buttons[index].getBoundingClientRect().top - rail.getBoundingClientRect().top;
+          if (top < 0 || top + buttons[index].offsetHeight > rail.clientHeight) rail.scrollTop += top;
+        }
+        byId("chapter-id").textContent = `Chapter ${String(index + 1).padStart(2, "0")} / ${String(chapters.length).padStart(2, "0")}`;
+        passedCue = false;
+        byId("panel").classList.remove("manual");
+        showAnswer(false);
         cite(byId("cite"), chapter.sources);
-        const panel = byId("panel");
-        panel.dataset.visual = chapter.visual || "";
+        byId("panel").dataset.visual = chapter.visual || "";
+        const duration = end(index) - chapter.start;
+        const cue = chapter.visual === "stars" || chapter.visual === "balance" ? chapter.reveal?.at : chapter.cues?.[0];
+        const lead = cue == null ? duration * (chapter.visual === "stars" ? 1 : .45) : cue - chapter.start;
+        art.style.setProperty("--cycle", `${duration}s`);
+        art.style.setProperty("--lead", `${lead}s`);
         graphic(chapter);
-        panel.classList.remove("enter"); void panel.offsetWidth; panel.classList.add("enter");
+      }
+
+      let pendingFrame;
+      function progress(time) {
+        remaining(time);
+        const index = Math.max(0, chapters.findLastIndex(c => c.start <= time));
+        // A seek and the player can both report progress before the browser takes its snapshot.
+        if (pendingFrame) {
+          pendingFrame = { index, time };
+          return;
+        }
+        if (index === current || byId("story").hidden) return renderFrame(index, time);
+        pendingFrame = { index, time };
+        transition(() => {
+          const frame = pendingFrame;
+          pendingFrame = null;
+          renderFrame(frame.index, frame.time);
+        });
+      }
+
+      function renderFrame(index, time) {
+        select(index);
+        const cue = chapters[index].reveal;
+        if (cue && (passedCue !== (time >= cue.at) || (timer && byId("panel").classList.contains("manual")))) {
+          byId("panel").classList.remove("manual");
+          passedCue = time >= cue.at;
+          showAnswer(passedCue);
+        }
+        buttons.forEach((b, i) => {
+          const fill = i < index ? 1 : i > index ? 0 : (time - chapters[i].start) / Math.max(0.1, end(i) - chapters[i].start);
+          b.querySelector(".bar").style.transform = `scaleX(${Math.min(1, Math.max(0, fill))})`;
+        });
+        if (watch.hidden) return;
+        // Use the player's clock after seeks, pauses, buffering and playback-rate changes.
+        const elapsed = 1000 * (time - chapters[index].start);
+        for (const animation of art.getAnimations({ subtree: true })) {
+          if (!animation.animationName) continue;
+          if (!timer) animation.pause();
+          if (timer && animation.playState === "paused") animation.play();
+          if (!timer || Math.abs(animation.currentTime - elapsed) > 100) animation.currentTime = elapsed;
+        }
       }
       select(0);
 
-      const end = i => chapters[i + 1]?.start ?? video.length ?? chapters[i].start + 10;
-      function progress(time) {
-        const index = Math.max(0, chapters.findLastIndex(c => c.start <= time));
-        select(index);
-        buttons.forEach((b, i) => {
-          const fill = i < index ? 1 : i > index ? 0 : (time - chapters[i].start) / Math.max(0.1, end(i) - chapters[i].start);
-          b.querySelector(".bar").style.width = `${Math.min(100, Math.max(0, fill * 100))}%`;
-        });
+      let pending = 0, loading = false, timeout;
+      function fallback() {
+        clearTimeout(timeout);
+        clearInterval(timer);
+        ready = false;
+        watch.hidden = true;
+        byId("player")?.remove();
+        poster.hidden = false;
+        poster.removeAttribute("role");
+        poster.removeAttribute("aria-label");
+        poster.querySelector("b").hidden = false;
+        poster.onclick = poster.onkeydown = null;
       }
 
-      // YouTube needs an HTTP referrer, so a page opened from disk keeps the thumbnail link.
+      function play(start) {
+        showStats(false);
+        if (start !== undefined || !ready) {
+          const target = start ?? pending;
+          if (target === chapters[current].start && chapters[current].reveal) showAnswer(false);
+          progress(target);
+        }
+        frameStory();
+        if (watch.hidden) return;
+        if (ready) {
+          if (start !== undefined) player.seekTo(start, true);
+          player.playVideo();
+          return;
+        }
+        pending = start ?? pending;
+        if (loading) return;
+        loading = true;
+        watch.querySelector("span").textContent = "Loading…";
+        const holder = document.createElement("div");
+        holder.id = "player";
+        byId("screen").prepend(holder);
+        const api = document.createElement("script");
+        api.src = "https://www.youtube.com/iframe_api";
+        api.onerror = fallback;
+        timeout = setTimeout(fallback, 12000);
+        document.head.append(api);
+      }
+
+      // From disk, keep the poster as a direct YouTube link. Chapters work without a player.
       if (!/^https?:$/.test(location.protocol)) return;
-      const holder = document.createElement("div");
-      holder.id = "player";
-      byId("screen").append(holder);
+      const starSources = [...sources.values()].filter(source => source.liveStars);
+      async function checkStars() {
+        if (document.hidden) {
+          document.addEventListener("visibilitychange", checkStars, { once: true });
+          return;
+        }
+        await Promise.all(starSources.map(refreshStars));
+        const midnight = new Date();
+        midnight.setUTCHours(24, 0, 0, 0);
+        setTimeout(checkStars, midnight.getTime() - Date.now());
+      }
+      if (starSources.length) checkStars();
+      watch.hidden = false;
+      poster.setAttribute("role", "button");
+      poster.setAttribute("aria-label", "Play the Short");
+      poster.querySelector("b").hidden = true;
+      poster.onclick = event => { event.preventDefault(); play(); };
+      poster.onkeydown = event => { if (event.key === " ") poster.onclick(event); };
+      watch.onclick = () => {
+        if (ready && player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
+        else if (ready && player.getPlayerState() === YT.PlayerState.ENDED) play(0);
+        else play();
+      };
       window.onYouTubeIframeAPIReady = () => {
+        if (watch.hidden) return;
         player = new YT.Player("player", {
           videoId: video.youtubeId,
-          playerVars: { playsinline: 1, rel: 0, modestbranding: 1, origin: location.origin },
+          playerVars: { playsinline: 1, rel: 0, origin: location.origin, start: Math.floor(pending) },
           events: {
-            onReady: () => { byId("fallback").hidden = true; watch.hidden = false; },
+            onReady: () => {
+              if (watch.hidden) return;
+              clearTimeout(timeout);
+              ready = true;
+              if (document.activeElement === poster) watch.focus({ preventScroll: true });
+              poster.hidden = true;
+              watch.querySelector("span").textContent = "Play with data";
+              if (pending) player.seekTo(pending, true);
+              if (byId("stats").hidden) player.playVideo();
+            },
             onStateChange: ({ data }) => {
-              if (!player) return;
+              if (!ready) return;
               clearInterval(timer);
               const playing = data === YT.PlayerState.PLAYING;
-              watch.querySelector("span").textContent = playing ? "Pause" : "Play with data";
+              const ended = data === YT.PlayerState.ENDED;
+              if (playing) showStats(false);
+              watch.querySelector("span").textContent = playing ? "Pause" : ended ? "Replay" : "Resume";
               watch.querySelector("use").setAttribute("href", playing ? "#pause" : "#play");
-              if (playing) timer = setInterval(() => progress(player.getCurrentTime()), 200);
-              else progress(player.getCurrentTime?.() || 0);
+              timer = playing ? setInterval(() => progress(player.getCurrentTime()), 100) : null;
+              progress(ended ? video.length : player.getCurrentTime());
             },
-            onError: () => {
-              clearInterval(timer);
-              watch.hidden = true;
-              byId("fallback").hidden = false;
-              byId("player").hidden = true;
-              player = null;
-            }
+            onError: fallback
           }
         });
       };
-      const api = document.createElement("script");
-      api.src = "https://www.youtube.com/iframe_api";
-      api.onerror = () => { byId("player").hidden = true; };
-      document.head.append(api);
     })();
   </script>
 </body>
