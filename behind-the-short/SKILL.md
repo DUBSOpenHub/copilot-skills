@@ -97,13 +97,15 @@ optional stats only when the creator provides or asks for them.
    it should appear below the story.
    Use `mascot: "lobster"` only when the creator requests it for the story.
 
-   **Optional cover.** Compare frames from the creator's video at player
-   size. For an interview, look for a natural exchange. Keep faces clear
-   of the play button and crop out subtitles. Put the image beside the
-   brief and set `video.poster` to its filename, such as `cover.jpg`
-   (JPEG, PNG or WebP). For a hook, set `video.hook` to a verified `quote`
-   and its `speaker`. Keep the quote to three lines on a phone. Leave the
-   bottom third free for the text. Never put a paraphrase in quotes.
+   **Optional cover.** Compare original frames from the creator's Short
+   at player size. Choose a sharp frame without retouching faces. Put
+   the image beside the brief and set `video.poster` to its filename,
+   such as `cover.jpg` (JPEG, PNG or WebP). For a hook, set `video.hook`
+   to a verified `quote` and its `speaker`. If the frame already shows
+   the quote, set `inFrame: true` inside `video.hook`. Screen readers
+   get the caption without a second quote over the photo. Otherwise,
+   leave the bottom third free for the quote. Keep the play button clear
+   of faces and captions. Never put a paraphrase in quotes.
 
    **Repository link.** To add **Repo** to the menu, use `id: "repo"` on
    the verified project source at `https://github.com/OWNER/REPO`.
