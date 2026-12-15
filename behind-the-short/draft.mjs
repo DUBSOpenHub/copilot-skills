@@ -1,0 +1,101 @@
+import { execFileSync } from "node:child_process";
+import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+function videoId(link) {
+  const url = new URL(link);
+  let id;
+  if (url.hostname === "youtu.be") {
+    id = url.pathname.match(/^\/([^/]+)\/?$/)?.[1];
+  } else if (["www.youtube.com", "youtube.com", "m.youtube.com"].includes(url.hostname)) {
+    id = url.pathname === "/watch" && url.searchParams.getAll("v").length === 1
+      ? url.searchParams.get("v") : url.pathname.match(/^\/shorts\/([^/]+)\/?$/)?.[1];
+  }
+  if (url.protocol !== "https:" || url.username || url.password || url.port || !/^[\w-]{11}$/.test(id ?? "")) {
+    throw new Error("Use one HTTPS YouTube Short, watch or youtu.be link with an 11-character video ID.");
+  }
+  return id;
+}
+
+function makeStory(input) {
+  const questions = [];
+  if (!input.video?.url) questions.push("What's the link to your YouTube Short?");
+  if (input.sources === undefined) questions.push("Which blog, data, interview or other source links should I use? Say 'none' to skip.");
+  if (questions.length) throw new Error(questions.join("\n"));
+
+  const youtubeId = videoId(input.video.url);
+  if (!input.video.length) throw new Error("How long is the Short in seconds?");
+  if (!input.title || !input.chapters?.length) throw new Error("What happens in the Short? Provide a headline and at least one beat at 0 seconds.");
+  if (!Array.isArray(input.sources)) throw new Error("List sources or use [] for none.");
+  const sources = input.sources.map(({ id, label, url, verified, note }) => {
+    if (verified !== true) throw new Error(`Verify source "${id}" or omit it and any unsupported claims.`);
+    const link = new URL(url);
+    if (link.protocol !== "https:" || link.username || link.password ||
+        [...link.searchParams.keys()].some(key => /^(token|access_token|sig|signature|x-amz-signature|x-goog-signature)$/i.test(key))) {
+      throw new Error("Use shareable HTTPS source URLs without credentials or signatures.");
+    }
+    return { id, label, url: link.href, note };
+  });
+  if (new Set(sources.map(source => source.url)).size !== sources.length) {
+    throw new Error("Combine duplicate source links and cite the same ID.");
+  }
+
+  function citations(item) {
+    const ids = item.sources ?? [];
+    if (!Array.isArray(ids) || (!ids.length && item.fromCreator !== true)) {
+      throw new Error("Each chapter and stat needs a checked source or a fact supplied by the creator.");
+    }
+    return [...new Set(ids)];
+  }
+  const { series = "Behind the Short", title, highlight, asOf, badge, speaker, engagement, setting } = input;
+  return {
+    series, title, highlight, asOf, badge, video: { youtubeId, length: input.video.length },
+    speaker, engagement, setting,
+    chapters: input.chapters.map(chapter => {
+      const { start, name, value, fact, text } = chapter;
+      return { start, name, value, fact, text, sources: citations(chapter) };
+    }),
+    stats: (input.stats ?? []).map(stat => ({ value: stat.value, label: stat.label, sources: citations(stat) })),
+    sources
+  };
+}
+
+function preview(story, name) {
+  if (!/^[a-z0-9][a-z0-9_-]*$/i.test(name)) throw new Error("Use a short take name like take-1.");
+  const root = fileURLToPath(new URL("./starter/", import.meta.url));
+  if (!["index.html", "assets/GitHub_Lockup_White.svg", "scripts/check-story.mjs", "scripts/check-site.mjs"]
+    .every(file => existsSync(join(root, file)))) {
+    throw new Error("Reinstall the complete behind-the-short skill to restore the branded layout.");
+  }
+
+  const target = join("_site", name);
+  if (lstatSync("_site", { throwIfNoEntry: false })?.isSymbolicLink()) throw new Error("_site must be a local folder.");
+  mkdirSync("_site", { recursive: true });
+  if (lstatSync(target, { throwIfNoEntry: false })) throw new Error(`${target} already exists. Choose another take name.`);
+
+  // Only expose a take once the whole story and its page have passed the starter checks.
+  const stage = mkdtempSync(join("_site", ".draft-"));
+  try {
+    const file = join(stage, "story.js");
+    const data = JSON.stringify(story, null, 2).replaceAll("<", "\\u003c");
+    writeFileSync(file, `window.STORY = ${data};\n`, { flag: "wx" });
+    execFileSync(process.execPath, [join(root, "scripts/check-story.mjs"), file], { stdio: "inherit" });
+    cpSync(join(root, "index.html"), join(stage, "index.html"));
+    cpSync(join(root, "assets"), join(stage, "assets"), { recursive: true });
+    execFileSync(process.execPath, [join(root, "scripts/check-site.mjs"), stage], { stdio: "inherit" });
+    renameSync(stage, target);
+  } catch (error) {
+    rmSync(stage, { recursive: true, force: true });
+    throw error;
+  }
+  console.log(`Local draft: ${target}/index.html`);
+}
+
+try {
+  const [file, name = "take-1"] = process.argv.slice(2);
+  preview(makeStory(file ? JSON.parse(readFileSync(file, "utf8")) : {}), name);
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
+}

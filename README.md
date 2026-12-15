@@ -12,6 +12,7 @@ A collection of skills for [GitHub Copilot CLI](https://docs.github.com/copilot/
 | [agent-pulse](agent-pulse/) | Open the canonical Agent Pulse dashboard to observe GitHub Copilot CLI agent activity and fleet health. Use when the ... |
 | [ai-engineering-coach](ai-engineering-coach/) | AI Engineering Coach - opens a private local dashboard that analyzes AI coding sessions, practice patterns, output, a... |
 | [ai-first-drops](ai-first-drops/) | Research and publish exactly three verified GitHub and Microsoft AI stories with practical prompts, through the valid... |
+| [behind-the-short](behind-the-short/) | Turn any YouTube Short into a data-driven story. Make once, use anywhere. |
 | [cli-mastery](cli-mastery/) | Interactive training for the GitHub Copilot CLI. Guided lessons, quizzes, scenario challenges, and a full reference c... |
 | [codeql-mastery](codeql-mastery/) | 🛡️ CodeQL Mastery — SOSS Fund expert on GitHub CodeQL and code scanning. Ask any question about CodeQL, code scanning... |
 | [context-compass](context-compass/) | Context Compass — your guide to bringing GitHub, Slack, and WorkIQ context into Copilot CLI. Runs beginner onboarding... |
