@@ -41,15 +41,25 @@ optional stats only when the creator provides or asks for them.
    claim to an exact source or the creator's own notes. If a link is private,
    unavailable or conflicts with another source, flag the gap. Ask for a
    shareable excerpt or leave it out. A URL alone does not prove a claim.
-   Use verified video times, a transcript or creator notes. If necessary,
-   ask once for the missing duration in seconds and a short summary. With
-   no other known timestamps, make **one chapter at 0**. Never guess beats.
+   Use verified video times, a timed transcript, on-screen changes or
+   creator notes. Make a chapter for each distinct beat in the Short,
+   from the opening through the close. Use the Short's timeline, not a
+   supporting interview's. If you have only a summary, ask once for rough
+   timestamps and what happens at each one. Ask for the duration only if
+   it is also unknown. Do not silently substitute a one-chapter page for
+   a multi-beat story. Use one chapter only for a confirmed single beat
+   or when the creator explicitly wants an untimed first pass.
 
 3. Write a short headline. Put the key phrase in `highlight`. Give each
    chapter a short label and one fact in one or two active sentences. Cite
    the supporting sources for that chapter. Keep reliable data, units and
    dates together. Omit unknown counts, rankings, speakers and details.
-   Always write "GitHub Copilot" in full.
+   Always write "GitHub Copilot" in full. Give each chapter an animation
+   that explains its fact: `shield` for privacy or protection, `flow` for
+   steps or inputs, `signal` for feedback or detection. The layout uses
+   a dial for a supported percentage, ratio or short duration. Leave a
+   chapter text-only rather than force an unrelated visual. Counts do not
+   turn into stacks of blocks.
 
 4. Use Node.js 22 in the creator's chosen folder. No repository is required.
    Resolve `SKILL_DIR` to the directory containing this skill and `draft.mjs`.
@@ -71,7 +81,7 @@ optional stats only when the creator provides or asks for them.
        {"id": "blog", "label": "Project blog", "url": "https://example.org/story", "verified": true}
      ],
      "chapters": [
-       {"start": 0, "name": "Idea", "fact": "A rough sketch", "text": "The team sketched the demo on paper.", "fromCreator": true},
+       {"start": 0, "name": "Idea", "fact": "A rough sketch", "text": "The team sketched the demo on paper.", "visual": "flow", "fromCreator": true},
        {"start": 14, "name": "Launch", "value": "75%", "fact": "of teams tried it", "text": "Three of the four teams tried the demo.", "sources": ["blog"]}
      ]
    }
@@ -113,8 +123,10 @@ shared starter or the original live site as a creator's publish target.
 ## Evaluation
 
 Check every claim, source and time against the evidence. Check the page in
-both themes, including a narrow screen. Test chapter selection and source
-links. Report anything you could not check. See the [behavior cases](eval-cases.json)
+both themes, including a narrow screen. Test that playback changes the
+chapter and its animation at each cut, and that selecting a chapter seeks
+to that point. Check source links. Report anything you could not check.
+See the [behavior cases](eval-cases.json)
 when maintaining the skill.
 
 ## Delivery

@@ -53,8 +53,8 @@ function makeStory(input) {
     series, title, highlight, asOf, badge, video: { youtubeId, length: input.video.length },
     speaker, engagement, setting,
     chapters: input.chapters.map(chapter => {
-      const { start, name, value, fact, text } = chapter;
-      return { start, name, value, fact, text, sources: citations(chapter) };
+      const { start, name, value, fact, text, visual } = chapter;
+      return { start, name, value, fact, text, visual, sources: citations(chapter) };
     }),
     stats: (input.stats ?? []).map(stat => ({ value: stat.value, label: stat.label, sources: citations(stat) })),
     sources
