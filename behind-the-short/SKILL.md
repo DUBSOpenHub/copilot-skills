@@ -43,8 +43,8 @@ optional stats only when the creator provides or asks for them.
    shareable excerpt or leave it out. A URL alone does not prove a claim.
    Use verified video times, a timed transcript, on-screen changes or
    creator notes. If captions are burned into the video, you can sample
-   frames and read the text to find each cut. Make a chapter for each distinct beat in the Short,
-   from the opening through the close. Use the Short's timeline, not a
+   frames and read the text to find each cut. Make a chapter for each
+   distinct beat, from the opening through the close. Use the Short's timeline, not a
    supporting interview's. If you have only a summary, ask once for rough
    timestamps and what happens at each one. Ask for the duration only if
    it is also unknown. Do not silently substitute a one-chapter page for
@@ -56,14 +56,13 @@ optional stats only when the creator provides or asks for them.
    the supporting sources for that chapter. Keep reliable data, units and
    dates together. Omit unknown counts, rankings, speakers and details.
    Always write "GitHub Copilot" in full. Give each chapter an animation
-   that explains its fact: `question` for an open question, `shield` for
-   privacy, `flow` for steps or inputs, `signal` for detection, or
-   `balance` for a tradeoff. The layout uses
-   a dial for a supported percentage, ratio or short duration. Leave a
-   chapter text-only rather than force an unrelated visual. Counts do not
-   turn into stacks of blocks. Use the template's GitHub color accents and
-   motion to distinguish chapters. Do not animate counts as if they were
-   changing or plot unlike metrics on one scale. Preserve reduced motion.
+   that explains its fact: `stars` for a whole GitHub star count, `estimate`
+   for a speaker's estimate, `question` for an open question, `shield` for
+   privacy, `flow` for inputs, `signal` for detection or `balance` for a
+   tradeoff. A percentage, ratio or short duration can use a dial. Prefer
+   text to unrelated blocks. Use GitHub green for playback, blue for links
+   and the chapter color for the current fact. Never animate an invented
+   increase or treat stars as a count of active users.
 
 4. Use Node.js 22 in the creator's chosen folder. No repository is required.
    Resolve `SKILL_DIR` to the directory containing this skill and `draft.mjs`.
@@ -98,6 +97,24 @@ optional stats only when the creator provides or asks for them.
    it should appear below the story.
    Use `mascot: "lobster"` only when the creator requests it for the story.
 
+   **Time the graphics.** Use seconds from the start of the Short, including
+   fractions. For a question and answer, add `reveal` with `at`, `prompt`,
+   `fact` and `text`. Leave the answer on screen long enough to read. For
+   `flow`, give two to four short `inputs` and one ordered time in `cues`
+   per input. Times can tie. Discord, X and GitHub use built-in marks.
+   A `shield` or `signal` can have one cue. Leave out unverified cues.
+   The page blends chapters as the video plays. Do not shift a cut to
+   make room for a transition.
+
+   **Live stars are optional.** When requested, verify a public repository
+   at `https://github.com/OWNER/REPO`. Save its actual `stargazers_count`
+   and the UTC date you checked it on the source, for example
+   `"liveStars": {"count": 12345, "asOf": "2026-01-12"}`. Cite that source
+   in a `visual: "stars"` chapter and, if requested, a stat with `icon: "star"`.
+   The helper fills in both counts and dates. The served page checks GitHub
+   on open and each new UTC day when visible. A failed check keeps the
+   last count and date together. A file preview uses the saved snapshot.
+
    ```sh
    node "$SKILL_DIR/draft.mjs" _site/brief-1.json take-1
    ```
@@ -128,9 +145,10 @@ shared starter or the original live site as a creator's publish target.
 ## Evaluation
 
 Check every claim, source and time against the evidence. Check the page in
-both themes, including a narrow screen. Test that playback changes the
-chapter and its animation at each cut, and that selecting a chapter seeks
-to that point. Check source links. Report anything you could not check.
+both themes, including a narrow screen. Watch each transition at normal
+speed. Check rapid seeks, pause, replay and reduced motion. If stars
+refresh, confirm the chapter and Stats agree and other dates stay fixed.
+Check source links. Report anything you could not check.
 See the [behavior cases](eval-cases.json)
 when maintaining the skill.
 
