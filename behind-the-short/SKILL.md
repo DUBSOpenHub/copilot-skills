@@ -97,6 +97,18 @@ optional stats only when the creator provides or asks for them.
    it should appear below the story.
    Use `mascot: "lobster"` only when the creator requests it for the story.
 
+   **Optional cover.** Compare frames from the creator's video at player
+   size. For an interview, look for a natural exchange. Keep faces clear
+   of the play button and crop out subtitles. Put the image beside the
+   brief and set `video.poster` to its filename, such as `cover.jpg`
+   (JPEG, PNG or WebP). For a hook, set `video.hook` to a verified `quote`
+   and its `speaker`. Keep the quote to three lines on a phone. Leave the
+   bottom third free for the text. Never put a paraphrase in quotes.
+
+   **Repository link.** To add **Repo** to the menu, use `id: "repo"` on
+   the verified project source at `https://github.com/OWNER/REPO`.
+   Use the same source for stars. Do not add a second link.
+
    **Time the graphics.** Use seconds from the start of the Short, including
    fractions. For a question and answer, add `reveal` with `at`, `prompt`,
    `fact` and `text`. Leave the answer on screen long enough to read. For
@@ -113,7 +125,8 @@ optional stats only when the creator provides or asks for them.
    and a `text` field), and a `pair` of two channel names. Write a `hint`
    for a mismatch and a `clue` that explains what to investigate next.
    Never use real messages or cite these examples as evidence. Viewers
-   can select **Try it** or wait until the video ends.
+   can select **Try it** or wait until the video ends. The two matched
+   reports converge on one radar signal. A signal is a lead, not proof.
 
    **Live stars are optional.** When requested, verify a public repository
    at `https://github.com/OWNER/REPO`. Save its actual `stargazers_count`
@@ -155,7 +168,8 @@ shared starter or the original live site as a creator's publish target.
 
 Check every claim, source and time against the evidence. Check the page in
 both themes, including a narrow screen. Watch each transition at normal
-speed. Check rapid seeks, pause, replay and reduced motion. If stars
+speed. Play from the cover and exit focus with Escape. Confirm the video
+continues. Check rapid seeks, pause, replay and reduced motion. If stars
 refresh, confirm the chapter and Stats agree and other dates stay fixed.
 If there is a challenge, try both a mismatch and a match with the keyboard.
 Check reset, returning to the story and replay.
