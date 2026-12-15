@@ -2,9 +2,9 @@
 description: Turn any YouTube Short into a data-driven story. Make once, use anywhere.
 metadata:
     github-path: skills/behind-the-short
-    github-ref: 656cb57dc31cf9123b0efbb7dd9a1f7911d064de
-    github-repo: https://github.com/github/behind-the-short-starter
-    github-tree-sha: 4e91ac92f9b0754dd269955101129233b49110c4
+    github-ref: refs/heads/main
+    github-repo: https://github.com/github/behind-the-short
+    github-tree-sha: 948d1961bc0cdf4dc8bfc39072912543ed6ca6f4
 name: behind-the-short
 ---
 # Behind the Short
@@ -12,11 +12,11 @@ name: behind-the-short
 Make the first take worth watching. Find the question the Short raises,
 show the evidence in motion and let the viewer explore it. Start with
 the [GitHub example](https://supreme-chainsaw-y9gqjog.pages.github.io/)'s
-design, not its facts. Use the starter's GitHub lockup, Mona Sans, colors,
+design, not its facts. Use the template's GitHub lockup, Mona Sans, colors,
 light and dark themes, chapter controls and graphics on every first draft.
-Use only the [approved example screenshots](https://github.com/github/behind-the-short-starter/tree/main/docs/images),
+Use only the [approved example screenshots](https://github.com/github/behind-the-short/tree/main/docs/images),
 with `overview-dark.png` first. Label them as design examples, not evidence
-for the creator's story. Never substitute screenshots of the simplified starter.
+for the creator's story. Never substitute screenshots of the simplified template.
 
 The Platforms, Top 5 Shorts and Campaign tabs are for the internal Log4j
 demo only. Do not ask for platform comparisons or campaign metrics. Include
@@ -95,7 +95,7 @@ word spacing in each pill. Use a mascot only when it fits and was requested.
 
 Use Node.js 22 in the creator's chosen folder. Resolve `SKILL_DIR` to the
 directory containing this skill and `draft.mjs`. If the helper, layout,
-fonts or checks are missing, point to the [complete skill](https://github.com/github/behind-the-short-starter#install).
+fonts or checks are missing, point to the [complete skill](https://github.com/github/behind-the-short#install).
 Do not improvise a layout or require a repository.
 
 Write a **new local** `_site/brief-1.json`. Replace every value in this
@@ -228,7 +228,8 @@ Never list creator stories, titles, standalone frames or direct links in the
 skill repository, examples, issues or pull requests. Only the approved
 screenshots in `docs/images/` belong in the README tour.
 
-For an **internal, unlisted link**, use a separate approved private host.
+For an **internal, unlisted link**, reuse the approved private host across
+stories. Give each approved take its own URL, not a new repository.
 Confirm the audience and access settings. An unlisted path alone does not
 restrict access. For the GitHub Employees audience, an authorized publisher
 with a checkout of `github/behind-the-short-links` can use its `share.py`.
@@ -259,6 +260,6 @@ tokens, signed URLs or unapproved metrics. Only use HTTPS source links safe
 for this audience. The helper checks structure and attribution, not truth.
 
 Do not overwrite work, change access, commit, push or publish on invocation.
-If interrupted, inspect existing takes and use a new name. Never use the
-shared starter or the original live site as a creator's publish target.
+If interrupted, inspect existing takes and use a new name. Never publish
+a creator's story to the skill repository or the original demo site.
 See the [behavior cases](eval-cases.json) when maintaining the skill.
